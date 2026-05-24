@@ -1,0 +1,5253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>音乐教育管理系统</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #B8860B;
+      --primary-dark: #8B6914;
+      --primary-light: #F5E6C8;
+      --accent: #6B5B95;
+      --accent-light: #E8E4F0;
+      --bg: #FDFBF7;
+      --bg-secondary: #F5F5F5;
+      --text: #2D2D2D;
+      --text-secondary: #6B7280;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --white: #FFFFFF;
+      --border: #E5E7EB;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+    }
+
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 登录页面 */
+    .login-page {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      overflow-y: auto;
+    }
+
+    .login-bg-decoration {
+      position: absolute;
+      font-size: 5rem;
+      opacity: 0.1;
+      animation: float 4s ease-in-out infinite;
+      color: var(--white);
+    }
+
+    .login-bg-decoration:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+    .login-bg-decoration:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
+    .login-bg-decoration:nth-child(3) { bottom: 25%; left: 20%; animation-delay: 2s; }
+    .login-bg-decoration:nth-child(4) { bottom: 15%; right: 10%; animation-delay: 3s; }
+
+    .login-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      width: 90%;
+      max-width: 360px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .login-logo {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .login-logo-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.375rem;
+    }
+
+    .login-logo-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+
+    .login-form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .login-form-group label {
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .login-form-group input {
+      padding: 0.625rem 0.875rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    .login-form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .login-form-group select {
+      padding: 0.625rem 0.875rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      background: var(--white);
+      cursor: pointer;
+    }
+
+    .login-form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .login-btn {
+      margin-top: 0.75rem;
+      padding: 0.75rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(184, 134, 11, 0.3);
+    }
+
+    .login-error {
+      color: var(--danger);
+      font-size: 0.8rem;
+      text-align: center;
+      margin-top: 0.375rem;
+      display: none;
+    }
+
+    .login-demo {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .login-demo-title {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .login-demo-btns {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .demo-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .demo-btn.admin {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    .demo-btn.teacher {
+      background: var(--white);
+      color: var(--text);
+    }
+
+    .demo-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* 登录类型切换 */
+    .login-tabs {
+      display: flex;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .login-tab {
+      flex: 1;
+      padding: 0.75rem;
+      background: none;
+      border: none;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s;
+    }
+
+    .login-tab.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .login-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--primary);
+    }
+
+    .form-link {
+      text-align: right;
+      margin-bottom: 1rem;
+    }
+
+    .form-link a {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+
+    .form-link a:hover {
+      text-decoration: underline;
+    }
+
+    .form-back {
+      margin-bottom: 1rem;
+    }
+
+    .form-back a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .form-back a:hover {
+      color: var(--primary);
+    }
+
+    /* 验证码按钮 */
+    .sms-code-group {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .sms-code-group input {
+      flex: 1;
+    }
+
+    .sms-code-btn {
+      padding: 0.75rem 1rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: none;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .sms-code-btn:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .sms-code-btn:disabled {
+      background: var(--border);
+      color: var(--text-secondary);
+      cursor: not-allowed;
+    }
+
+    /* 密码强度 */
+    .password-strength {
+      margin-top: 0.5rem;
+    }
+
+    .strength-bar {
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .strength-fill {
+      height: 100%;
+      width: 0;
+      transition: all 0.3s;
+      border-radius: 2px;
+    }
+
+    .strength-fill.weak { width: 33%; background: var(--danger); }
+    .strength-fill.medium { width: 66%; background: var(--warning); }
+    .strength-fill.strong { width: 100%; background: var(--success); }
+
+    .strength-text {
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      display: block;
+    }
+
+    .strength-text.weak { color: var(--danger); }
+    .strength-text.medium { color: var(--warning); }
+    .strength-text.strong { color: var(--success); }
+
+    /* 字段错误提示 */
+    .field-error {
+      color: var(--danger);
+      font-size: 0.8rem;
+      margin-top: 0.25rem;
+      display: none;
+    }
+
+    .field-error.show {
+      display: block;
+    }
+
+    .field-hint {
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      margin-top: 0.25rem;
+    }
+
+    /* 用户协议 */
+    .form-agreement {
+      margin: 1rem 0;
+      font-size: 0.85rem;
+    }
+
+    .form-agreement label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .form-agreement a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .form-agreement a:hover {
+      text-decoration: underline;
+    }
+
+    /* 邀请码组 */
+    #inviteCodeGroup {
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 用户设置页面 */
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1rem 0;
+    }
+
+    .profile-avatar {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .profile-avatar:hover {
+      transform: scale(1.05);
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-edit {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.5);
+      color: white;
+      text-align: center;
+      padding: 0.25rem;
+      font-size: 0.75rem;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .profile-avatar:hover .avatar-edit {
+      opacity: 1;
+    }
+
+    .profile-info {
+      flex: 1;
+    }
+
+    .profile-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .profile-role {
+      color: var(--primary);
+      font-size: 0.9rem;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .info-label {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    .info-value {
+      font-weight: 500;
+    }
+
+    .settings-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .settings-form .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .settings-form label {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .settings-form input {
+      padding: 0.75rem 1rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    .settings-form input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      padding: 0.875rem;
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .danger-zone {
+      border: 1px solid var(--danger);
+      background: #FEF2F2;
+    }
+
+    .danger-zone .detail-card-title {
+      color: var(--danger);
+    }
+
+    .danger-action {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .danger-info {
+      flex: 1;
+    }
+
+    .danger-title {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .danger-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .btn-danger {
+      padding: 0.75rem 1.5rem;
+      background: var(--white);
+      color: var(--danger);
+      border: 2px solid var(--danger);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      color: var(--white);
+    }
+
+    .btn-logout {
+      width: 100%;
+      padding: 1rem;
+      background: var(--bg-secondary);
+      color: var(--text);
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 1rem;
+    }
+
+    .btn-logout:hover {
+      background: var(--border);
+    }
+
+    /* 首页 */
+    .user-info-bar {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .user-icon {
+      font-size: 1.2rem;
+    }
+
+    .user-name {
+      font-weight: 600;
+    }
+
+    .user-role {
+      padding: 0.25rem 0.5rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 10px;
+      font-size: 0.8rem;
+    }
+
+    .logout-btn {
+      padding: 0.5rem 1rem;
+      background: var(--bg-secondary);
+      border: none;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .logout-btn:hover {
+      background: var(--border);
+    }
+
+    .settings-btn {
+      padding: 0.5rem 0.75rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: none;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .settings-btn:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    /* 首页 */
+    .home-page {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+      background: linear-gradient(135deg, #FDFBF7 0%, #F5F0E8 25%, #EDE4F3 50%, #E8F4F8 75%, #FDFBF7 100%);
+      overflow: hidden;
+    }
+
+    /* 音乐装饰元素 */
+    .music-decoration {
+      position: fixed;
+      pointer-events: none;
+      opacity: 0.15;
+      z-index: 0;
+      font-size: 2rem;
+    }
+
+    .deco-1 { top: 8%; left: 5%; animation: float 6s ease-in-out infinite; }
+    .deco-2 { top: 15%; right: 8%; animation: float 8s ease-in-out infinite 1s; }
+    .deco-3 { top: 60%; left: 3%; animation: float 7s ease-in-out infinite 0.5s; }
+    .deco-4 { top: 70%; right: 5%; animation: float 6s ease-in-out infinite 2s; }
+    .deco-5 { top: 40%; left: 8%; animation: float 9s ease-in-out infinite 1.5s; }
+    .deco-6 { top: 25%; right: 12%; animation: float 7s ease-in-out infinite 0.8s; }
+    .deco-7 { bottom: 15%; left: 10%; animation: float 8s ease-in-out infinite 2.2s; }
+    .deco-8 { bottom: 20%; right: 8%; animation: float 6s ease-in-out infinite 1.2s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(5deg); }
+    }
+
+    .home-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .home-title {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+      text-align: center;
+      background: linear-gradient(135deg, var(--text) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .home-title span {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .home-subtitle {
+      color: var(--text-secondary);
+      margin-bottom: 3rem;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    .module-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .module-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .module-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg), 0 20px 40px rgba(107, 91, 149, 0.15);
+      border-color: transparent;
+    }
+
+    .module-card:hover::before {
+      opacity: 1;
+    }
+
+    .module-icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent-light) 100%);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      transition: transform 0.3s;
+    }
+
+    .module-card:hover .module-icon {
+      transform: scale(1.1) rotate(-5deg);
+    }
+
+    .module-card h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .module-card p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* 管理页面通用 */
+    .manage-page {
+      display: none;
+      min-height: 100vh;
+      background: var(--bg);
+    }
+
+    .manage-header {
+      background: var(--white);
+      padding: 1.5rem 2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover {
+      background: var(--bg-secondary);
+    }
+
+    .manage-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .add-btn {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s;
+    }
+
+    .add-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .manage-content {
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* 筛选标签 */
+    .filter-tabs {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      padding: 0.6rem 1.2rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .filter-tab:hover {
+      border-color: var(--primary);
+    }
+
+    .filter-tab.active {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    .filter-tab .count {
+      margin-left: 0.3rem;
+    }
+
+    .filter-tab .bell {
+      animation: bell 1s ease infinite;
+    }
+
+    @keyframes bell {
+      0%, 100% { transform: rotate(0); }
+      25% { transform: rotate(15deg); }
+      75% { transform: rotate(-15deg); }
+    }
+
+    /* 学员卡片 */
+    .student-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .student-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: all 0.2s;
+    }
+
+    .student-card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .student-info h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .student-info .meta {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    .status-badge {
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .status-pending {
+      background: #FEF3C7;
+      color: #D97706;
+    }
+
+    .status-converted {
+      background: #D1FAE5;
+      color: #059669;
+    }
+
+    .status-rejected {
+      background: #FEE2E2;
+      color: #DC2626;
+    }
+
+    .card-body {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      background: var(--bg);
+      border-radius: 10px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .info-item .icon {
+      font-size: 1rem;
+    }
+
+    .card-footer {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .card-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-edit {
+      background: var(--bg-secondary);
+      color: var(--text);
+    }
+
+    .btn-edit:hover {
+      background: var(--border);
+    }
+
+    .btn-convert {
+      background: var(--success);
+      color: var(--white);
+    }
+
+    .btn-convert:hover {
+      background: #059669;
+    }
+
+    .btn-delete {
+      background: #FEE2E2;
+      color: #DC2626;
+    }
+
+    .btn-delete:hover {
+      background: #FECACA;
+    }
+
+    /* 提醒横幅 */
+    .reminder-banner {
+      background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+      border-left: 4px solid var(--warning);
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .reminder-banner .icon {
+      font-size: 1.5rem;
+    }
+
+    .reminder-banner .text {
+      flex: 1;
+    }
+
+    .reminder-banner .count {
+      background: var(--warning);
+      color: white;
+      padding: 0.2rem 0.6rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* 模态框 */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.25rem;
+      color: var(--text-secondary);
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .form-group label .required {
+      color: #DC2626;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .modal-footer {
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    .btn-cancel {
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-cancel:hover {
+      background: var(--bg);
+    }
+
+    .btn-submit {
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: var(--white);
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-submit:hover {
+      background: var(--primary-dark);
+    }
+
+    /* 空状态 */
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-secondary);
+    }
+
+    .empty-state .icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    /* 搜索框 */
+    .search-box {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: var(--white);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* 正式学员卡片 */
+    .formal-student-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .formal-student-card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .student-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .student-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .student-meta {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    .courses-info {
+      margin-bottom: 1rem;
+    }
+
+    .course-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.3rem 0.7rem;
+      background: var(--primary-light);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .course-tag:last-child {
+      margin-right: 0;
+    }
+
+    .course-progress {
+      margin-bottom: 1rem;
+    }
+
+    .progress-item {
+      margin-bottom: 0.75rem;
+    }
+
+    .progress-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.3rem;
+      font-size: 0.85rem;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--bg-secondary);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 4px;
+      transition: width 0.3s;
+    }
+
+    .progress-fill.warning {
+      background: linear-gradient(90deg, var(--danger), #F97316);
+    }
+
+    .fee-info {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem;
+      background: var(--bg);
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .view-detail-btn {
+      display: flex;
+      justify-content: flex-end;
+      color: var(--primary);
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .view-detail-btn:hover {
+      color: var(--primary-dark);
+    }
+
+    /* 详情页 */
+    .detail-page {
+      display: none;
+      min-height: 100vh;
+      background: var(--bg);
+    }
+
+    .detail-header {
+      background: var(--white);
+      padding: 1rem 2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .detail-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .detail-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+    }
+
+    .detail-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .detail-card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .edit-btn, .renew-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .edit-btn {
+      background: var(--bg-secondary);
+      color: var(--text);
+    }
+
+    .edit-btn:hover {
+      background: var(--border);
+    }
+
+    .renew-btn {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .renew-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .info-label {
+      color: var(--text-secondary);
+    }
+
+    .lesson-record {
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .lesson-record:last-child {
+      border-bottom: none;
+    }
+
+    .lesson-record::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 1.2rem;
+      width: 4px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 50%;
+    }
+
+    .lesson-date {
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .lesson-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .lesson-content {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      padding-left: 1rem;
+    }
+
+    .fee-history-item {
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .fee-history-item:last-child {
+      border-bottom: none;
+    }
+
+    .fee-date {
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .fee-amount {
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .fee-detail {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* 教师薪资模块 */
+    .teacher-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+      transition: all 0.2s;
+    }
+
+    .teacher-card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .teacher-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .teacher-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .teacher-phone {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    .teacher-info-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      padding: 0.75rem;
+      background: var(--bg);
+      border-radius: 10px;
+    }
+
+    .teacher-stat {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .teacher-stat:last-child {
+      border-bottom: none;
+    }
+
+    .teacher-stat-label {
+      color: var(--text-secondary);
+    }
+
+    .teacher-stat-value {
+      font-weight: 500;
+    }
+
+    .salary-status {
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .salary-unpaid {
+      background: #FEF3C7;
+      color: #D97706;
+    }
+
+    .salary-paid {
+      background: #D1FAE5;
+      color: #059669;
+    }
+
+    .teacher-btns {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .teacher-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .teacher-btn-primary {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .teacher-btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .teacher-btn-secondary {
+      background: var(--bg-secondary);
+      color: var(--text);
+    }
+
+    .teacher-btn-secondary:hover {
+      background: var(--border);
+    }
+
+    /* 教师视角 - 我的课时统计 */
+    .my-stats-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+    }
+
+    .my-stats-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .course-stat {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .course-stat:last-child {
+      border-bottom: none;
+    }
+
+    .course-stat-total {
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding-top: 1rem;
+      margin-top: 0.5rem;
+      border-top: 2px solid var(--primary);
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    /* 教师详情页 */
+    .teacher-detail-page {
+      display: none;
+      min-height: 100vh;
+      background: var(--bg);
+    }
+
+    .detail-header {
+      background: var(--white);
+      padding: 1rem 2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .detail-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .detail-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+    }
+
+    .detail-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .detail-card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .edit-btn, .renew-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .edit-btn {
+      background: var(--bg-secondary);
+      color: var(--text);
+    }
+
+    .edit-btn:hover {
+      background: var(--border);
+    }
+
+    .renew-btn {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .renew-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .info-label {
+      color: var(--text-secondary);
+    }
+
+    .lesson-record {
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .lesson-record:last-child {
+      border-bottom: none;
+    }
+
+    .lesson-record::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 1.2rem;
+      width: 4px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 50%;
+    }
+
+    .lesson-date {
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .lesson-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .lesson-content {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      padding-left: 1rem;
+    }
+
+    .salary-record-item {
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .salary-record-item:last-child {
+      border-bottom: none;
+    }
+
+    .salary-month {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .salary-detail {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .salary-amount {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* 角色切换 */
+    .role-switch {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .role-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+
+    .role-btn.active {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    /* 移动端底部导航 */
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      display: none;
+      justify-content: space-around;
+      padding: 0.5rem 0;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+      z-index: 100;
+    }
+
+    .mobile-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: all 0.2s;
+      min-width: 25%;
+    }
+
+    .mobile-nav-item.active {
+      color: var(--primary);
+    }
+
+    .mobile-nav-item:hover {
+      color: var(--primary);
+    }
+
+    .mobile-nav-icon {
+      font-size: 1.25rem;
+    }
+
+    .mobile-nav-text {
+      font-size: 0.7rem;
+    }
+
+    /* 响应式 */
+    /* 手机端适配优化 - 最大宽度640px */
+    @media (max-width: 640px) {
+      /* 基础布局适配 */
+      body {
+        padding-top: env(safe-area-inset-top, 0);
+        padding-bottom: env(safe-area-inset-bottom, 0);
+        padding-left: env(safe-area-inset-left, 0);
+        padding-right: env(safe-area-inset-right, 0);
+      }
+
+      /* 登录页面底部安全边距适配 */
+      .login-page {
+        align-items: flex-start;
+        padding-top: env(safe-area-inset-top, 0);
+        padding-bottom: env(safe-area-inset-bottom, 0);
+        padding-left: env(safe-area-inset-left, 0);
+        padding-right: env(safe-area-inset-right, 0);
+        min-height: 100vh;
+        height: auto;
+      }
+
+      /* 登录卡片适配 - 优化底部显示 */
+      .login-card {
+        padding: 1.25rem;
+        margin: 1rem 0.75rem;
+        margin-bottom: calc(1rem + env(safe-area-inset-bottom, 0));
+        max-width: calc(100% - 1.5rem);
+        border-radius: 1rem;
+        width: 100%;
+      }
+
+      .login-title {
+        font-size: 1.5rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .login-form-group label {
+        font-size: 0.85rem;
+      }
+
+      .login-form-group input {
+        padding: 0.6rem 0.75rem;
+        font-size: 0.9rem;
+      }
+
+      .login-btn {
+        padding: 0.7rem;
+        font-size: 0.95rem;
+      }
+
+      /* 登录页面的演示账号区域适配 - 确保完全显示 */
+      .login-demo {
+        padding: 0.75rem;
+        margin-top: 1rem;
+        margin-bottom: 0;
+        background: rgba(184, 134, 11, 0.05);
+        border-radius: 0.75rem;
+      }
+
+      .login-demo-title {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        margin-bottom: 0.6rem;
+        font-weight: 500;
+      }
+
+      .login-demo-btns {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .demo-btn {
+        flex: 1;
+        min-width: calc(50% - 0.25rem);
+        padding: 0.6rem 0.75rem;
+        font-size: 0.85rem;
+        border: none;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-weight: 500;
+      }
+
+      .demo-btn.admin {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        color: white;
+      }
+
+      .demo-btn.teacher {
+        background: linear-gradient(135deg, var(--accent) 0%, #5a4a7a 100%);
+        color: white;
+      }
+
+      .demo-btn:active {
+        transform: scale(0.98);
+        opacity: 0.9;
+      }
+
+      .demo-title {
+        font-size: 0.75rem;
+      }
+
+      .demo-account-btn {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8rem;
+      }
+
+      /* 顶部用户信息栏适配 */
+      .user-info-bar {
+        top: 0.5rem;
+        right: 0.5rem;
+        padding: 0.25rem 0.5rem;
+        gap: 0.25rem;
+        font-size: 0.7rem;
+      }
+
+      .user-name {
+        font-size: 0.75rem;
+      }
+
+      .user-role {
+        font-size: 0.65rem;
+      }
+
+      .settings-btn, .logout-btn {
+        padding: 0.3rem 0.4rem;
+        font-size: 0.7rem;
+      }
+
+      /* 底部导航栏 */
+      .mobile-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: white;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        padding: 0.5rem 0;
+        padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0));
+      }
+
+      /* 首页内容适配 */
+      .home-content {
+        padding: 1rem;
+        padding-bottom: 4rem; /* 为底部导航栏留出空间 */
+      }
+
+      .home-title {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .home-subtitle {
+        font-size: 0.85rem;
+        margin-bottom: 1.5rem;
+      }
+
+      /* 模块卡片适配 */
+      .module-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .module-card {
+        padding: 1.25rem;
+        border-radius: 0.75rem;
+      }
+
+      .module-icon {
+        font-size: 2rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .module-card h3 {
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .module-card p {
+        font-size: 0.8rem;
+      }
+
+      /* 管理页面内容适配 */
+      .manage-content {
+        padding: 0.75rem;
+        padding-bottom: 4rem; /* 为底部导航栏留出空间 */
+      }
+
+      .manage-header {
+        padding: 0.75rem;
+        flex-direction: column;
+        gap: 0.75rem;
+        align-items: stretch;
+      }
+
+      .manage-title {
+        font-size: 1.25rem;
+      }
+
+      .search-box {
+        width: 100%;
+      }
+
+      .search-input {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.85rem;
+      }
+
+      .filter-tabs {
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+        gap: 0.5rem;
+      }
+
+      .filter-tab {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.8rem;
+      }
+
+      /* 学员卡片适配 */
+      .student-card {
+        padding: 1rem;
+        margin-bottom: 0.75rem;
+        border-radius: 0.75rem;
+      }
+
+      .card-header h4 {
+        font-size: 0.95rem;
+      }
+
+      .card-header .meta {
+        font-size: 0.8rem;
+      }
+
+      .card-body {
+        padding: 0.75rem 0;
+      }
+
+      .info-item {
+        font-size: 0.8rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .card-footer {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding-top: 0.75rem;
+      }
+
+      .card-btn {
+        width: 100%;
+        padding: 0.5rem;
+        font-size: 0.85rem;
+        text-align: center;
+      }
+
+      /* 正式学员卡片适配 */
+      .formal-student-card {
+        padding: 1rem;
+        margin-bottom: 0.75rem;
+        border-radius: 0.75rem;
+      }
+
+      .student-header {
+        margin-bottom: 0.75rem;
+      }
+
+      .student-name {
+        font-size: 0.95rem;
+      }
+
+      .student-meta {
+        font-size: 0.8rem;
+      }
+
+      .course-progress {
+        margin: 0.75rem 0;
+      }
+
+      .progress-item {
+        margin-bottom: 0.75rem;
+      }
+
+      .progress-header {
+        font-size: 0.8rem;
+        margin-bottom: 0.35rem;
+      }
+
+      .progress-bar {
+        height: 0.5rem;
+      }
+
+      .fee-info {
+        font-size: 0.8rem;
+      }
+
+      .view-detail-btn {
+        padding: 0.5rem;
+        font-size: 0.85rem;
+        margin-top: 0.75rem;
+      }
+
+      /* 教师卡片适配 */
+      .teacher-card {
+        padding: 1rem;
+        margin-bottom: 0.75rem;
+        border-radius: 0.75rem;
+      }
+
+      .teacher-header {
+        margin-bottom: 0.75rem;
+      }
+
+      .teacher-name {
+        font-size: 0.95rem;
+      }
+
+      .teacher-phone {
+        font-size: 0.8rem;
+      }
+
+      .teacher-info-row {
+        font-size: 0.8rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .teacher-stat {
+        padding: 0.75rem;
+        margin: 0.75rem 0;
+        border-radius: 0.5rem;
+      }
+
+      .teacher-stat-label {
+        font-size: 0.8rem;
+      }
+
+      .teacher-stat-value {
+        font-size: 1rem;
+      }
+
+      .teacher-btns {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .teacher-btn {
+        width: 100%;
+        padding: 0.5rem;
+        font-size: 0.85rem;
+      }
+
+      /* 表单适配 */
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      /* 设置页面适配 */
+      .settings-content {
+        padding: 0.75rem;
+        padding-bottom: 4rem;
+      }
+
+      .settings-section {
+        padding: 1rem;
+        margin-bottom: 0.75rem;
+        border-radius: 0.75rem;
+      }
+
+      .detail-card-title {
+        font-size: 0.95rem;
+      }
+
+      .settings-item {
+        padding: 0.6rem 0;
+        font-size: 0.85rem;
+      }
+
+      /* 详情页面适配 */
+      .detail-content {
+        padding: 0.75rem;
+        padding-bottom: 4rem;
+      }
+
+      .detail-header {
+        padding: 1rem;
+        margin-bottom: 0.75rem;
+        border-radius: 0.75rem;
+      }
+
+      .detail-header h2 {
+        font-size: 1.1rem;
+      }
+
+      .detail-section {
+        padding: 1rem;
+        margin-bottom: 0.75rem;
+        border-radius: 0.75rem;
+      }
+
+      .detail-section h3 {
+        font-size: 0.95rem;
+        margin-bottom: 0.75rem;
+      }
+
+      /* 按钮适配 */
+      .btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.85rem;
+      }
+
+      /* 模态框适配 */
+      .modal-content {
+        margin: 0.5rem;
+        padding: 1rem;
+        border-radius: 0.75rem;
+        max-height: calc(100vh - 1rem);
+        overflow-y: auto;
+      }
+
+      .modal-title {
+        font-size: 1rem;
+        margin-bottom: 0.75rem;
+      }
+
+      /* 标签页适配 */
+      .login-tabs {
+        margin-bottom: 1rem;
+      }
+
+      .login-tab {
+        padding: 0.5rem;
+        font-size: 0.85rem;
+      }
+
+      /* 密码强度指示器 */
+      .password-strength {
+        font-size: 0.75rem;
+      }
+
+      .strength-text {
+        font-size: 0.75rem;
+      }
+    }
+
+    /* 桌面端隐藏底部导航 */
+    @media (min-width: 641px) {
+      .mobile-nav {
+        display: none;
+      }
+
+      /* 电脑端登录页面顶部安全边距 */
+      .login-page {
+        padding-top: 2rem;
+        min-height: calc(100vh - 2rem);
+        align-items: center;
+      }
+
+      /* 登录卡片在桌面端的位置 */
+      .login-card {
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 登录页面 -->
+  <div id="loginPage" class="login-page" style="display: flex;">
+    <div class="login-bg-decoration">🎵</div>
+    <div class="login-bg-decoration">♪</div>
+    <div class="login-bg-decoration">♫</div>
+    <div class="login-bg-decoration">𝄞</div>
+
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="login-logo-icon">🎹</div>
+        <div class="login-logo-title">音乐教育管理系统</div>
+      </div>
+
+      <!-- 登录类型切换 -->
+      <div class="login-tabs">
+        <button class="login-tab active" data-tab="password" onclick="switchLoginTab('password')">密码登录</button>
+        <button class="login-tab" data-tab="sms" onclick="switchLoginTab('sms')">验证码登录</button>
+        <button class="login-tab" data-tab="register" onclick="switchLoginTab('register')">注册</button>
+      </div>
+
+      <!-- 密码登录表单 -->
+      <form class="login-form" id="passwordLoginForm" onsubmit="handleLogin(event)">
+        <div class="login-form-group">
+          <label>📱 手机号</label>
+          <input type="tel" id="loginPhone" placeholder="请输入手机号" required maxlength="11" pattern="1[3-9]\d{9}">
+        </div>
+
+        <div class="login-form-group">
+          <label>🔑 密码</label>
+          <input type="password" id="loginPassword" placeholder="请输入密码" required>
+        </div>
+
+        <div class="login-form-group">
+          <label>👥 身份</label>
+          <select id="loginRoleSelect" required>
+            <option value="">请选择登录身份</option>
+            <option value="admin">管理员</option>
+            <option value="teacher">教师</option>
+          </select>
+        </div>
+
+        <div class="form-link">
+          <a href="javascript:void(0)" onclick="switchLoginTab('forgot')">忘记密码？</a>
+        </div>
+
+        <button type="button" class="login-btn" onclick="enterSystem({phone:'13811112222',password:'Admin@123',role:'admin',name:'管理员'})">登 录</button>
+        <div class="login-error" id="loginError">用户名或密码错误</div>
+      </form>
+
+      <!-- 验证码登录表单 -->
+      <form class="login-form" id="smsLoginForm" style="display: none;" onsubmit="handleSmsLogin(event)">
+        <div class="login-form-group">
+          <label>📱 手机号</label>
+          <input type="tel" id="smsLoginPhone" placeholder="请输入手机号" required maxlength="11">
+        </div>
+
+        <div class="login-form-group">
+          <label>🔢 验证码</label>
+          <div class="sms-code-group">
+            <input type="text" id="smsLoginCode" placeholder="请输入验证码" required maxlength="6">
+            <button type="button" class="sms-code-btn" id="smsLoginBtn" onclick="sendLoginSmsCode()">获取验证码</button>
+          </div>
+        </div>
+
+        <div class="login-form-group">
+          <label>👥 身份</label>
+          <select id="smsLoginRole" required>
+            <option value="">请选择登录身份</option>
+            <option value="admin">管理员</option>
+            <option value="teacher">教师</option>
+          </select>
+        </div>
+
+        <button type="submit" class="login-btn">登录</button>
+        <div class="login-error" id="smsLoginError">验证码错误</div>
+      </form>
+
+      <!-- 注册表单 -->
+      <form class="login-form" id="registerForm" style="display: none;" onsubmit="handleRegister(event)">
+        <div class="login-form-group">
+          <label>📱 手机号（作为用户名）</label>
+          <input type="tel" id="regPhone" placeholder="请输入手机号" required maxlength="11" oninput="validatePhone('regPhone')">
+          <div class="field-error" id="regPhoneError"></div>
+        </div>
+
+        <div class="login-form-group">
+          <label>🔐 设置密码</label>
+          <input type="password" id="regPassword" placeholder="8-15位数字、大小写字母、特殊字符" required minlength="8" maxlength="15" oninput="validatePassword()">
+          <div class="password-strength" id="passwordStrength">
+            <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+            <span class="strength-text" id="strengthText">请输入密码</span>
+          </div>
+          <div class="field-error" id="regPasswordError"></div>
+        </div>
+
+        <div class="login-form-group">
+          <label>🔐 确认密码</label>
+          <input type="password" id="regConfirmPassword" placeholder="请再次输入密码" required oninput="validateConfirmPassword()">
+          <div class="field-error" id="regConfirmError"></div>
+        </div>
+
+        <div class="login-form-group">
+          <label>👥 注册身份</label>
+          <select id="regRole" required onchange="handleRoleSelect()">
+            <option value="">请选择注册身份</option>
+            <option value="admin">管理员（工作室负责人）</option>
+            <option value="teacher">教师（员工）</option>
+          </select>
+        </div>
+
+        <div class="login-form-group" id="inviteCodeGroup" style="display: none;">
+          <label>🔑 管理员邀请码</label>
+          <input type="text" id="inviteCode" placeholder="请输入管理员邀请码">
+          <div class="field-hint">仅管理员注册需要填写</div>
+          <div class="field-error" id="inviteCodeError"></div>
+        </div>
+
+        <div class="login-form-group">
+          <label>🔢 验证码</label>
+          <div class="sms-code-group">
+            <input type="text" id="regSmsCode" placeholder="请输入验证码" required maxlength="6">
+            <button type="button" class="sms-code-btn" id="regSmsBtn" onclick="sendRegSmsCode()">获取验证码</button>
+          </div>
+        </div>
+
+        <div class="form-agreement">
+          <label><input type="checkbox" id="agreeTerms" required> 我已阅读并同意 <a href="javascript:void(0)">《用户协议》</a> 和 <a href="javascript:void(0)">《隐私政策》</a></label>
+        </div>
+
+        <button type="submit" class="login-btn">注册</button>
+        <div class="login-error" id="registerError"></div>
+      </form>
+
+      <!-- 找回密码表单 -->
+      <form class="login-form" id="forgotForm" style="display: none;" onsubmit="handleForgotPassword(event)">
+        <div class="form-back">
+          <a href="javascript:void(0)" onclick="switchLoginTab('password')">← 返回登录</a>
+        </div>
+
+        <div class="login-form-group">
+          <label>📱 手机号</label>
+          <input type="tel" id="forgotPhone" placeholder="请输入注册时的手机号" required maxlength="11">
+        </div>
+
+        <div class="login-form-group">
+          <label>🔢 验证码</label>
+          <div class="sms-code-group">
+            <input type="text" id="forgotCode" placeholder="请输入验证码" required maxlength="6">
+            <button type="button" class="sms-code-btn" id="forgotSmsBtn" onclick="sendForgotSmsCode()">获取验证码</button>
+          </div>
+        </div>
+
+        <div class="login-form-group">
+          <label>🔐 新密码</label>
+          <input type="password" id="forgotPassword" placeholder="8-15位数字、大小写字母、特殊字符" required minlength="8" maxlength="15">
+        </div>
+
+        <div class="login-form-group">
+          <label>🔐 确认新密码</label>
+          <input type="password" id="forgotConfirmPassword" placeholder="请再次输入新密码" required>
+        </div>
+
+        <button type="submit" class="login-btn">重置密码</button>
+        <div class="login-error" id="forgotError"></div>
+      </form>
+
+      <div class="login-demo">
+        <div class="login-demo-title">快速体验（演示账号）</div>
+        <div class="login-demo-btns">
+          <button class="demo-btn admin" onclick="quickLogin('admin')">管理员登录</button>
+          <button class="demo-btn teacher" onclick="quickLogin('teacher')">教师登录</button>
+        </div>
+      </div>
+    </div> <!-- 关闭 login-card -->
+  </div>
+
+  <!-- 首页 -->
+  <div id="homePage" class="home-page" style="display: none;">
+    <!-- 音乐装饰元素 -->
+    <div class="music-decoration deco-1">♪</div>
+    <div class="music-decoration deco-2">♫</div>
+    <div class="music-decoration deco-3">♬</div>
+    <div class="music-decoration deco-4">𝄞</div>
+    <div class="music-decoration deco-5">♩</div>
+    <div class="music-decoration deco-6">🎵</div>
+    <div class="music-decoration deco-7">🎶</div>
+    <div class="music-decoration deco-8">𝄢</div>
+
+    <!-- 用户信息栏 -->
+    <div class="user-info-bar">
+      <div class="user-info" onclick="showPage('settings')" style="cursor: pointer;">
+        <span class="user-icon">👤</span>
+        <span class="user-name" id="userName">管理员</span>
+        <span class="user-role" id="userRole">管理员</span>
+      </div>
+      <button class="settings-btn" onclick="showPage('settings')">⚙️ 设置</button>
+      <button class="logout-btn" onclick="logout()">🔓 退出</button>
+    </div>
+
+    <div class="home-content">
+      <h1 class="home-title">欢迎来到<span>音乐教育</span>管理系统</h1>
+      <p class="home-subtitle">选择以下模块开始管理</p>
+
+      <div class="module-grid" id="moduleGrid">
+        <div class="module-card" onclick="showPage('trial')">
+          <div class="module-icon">🎵</div>
+          <h3>试听学员管理</h3>
+          <p>管理试听学员信息，跟进转化状态</p>
+        </div>
+
+        <div class="module-card" onclick="showPage('student')">
+          <div class="module-icon">👥</div>
+          <h3>正式学员管理</h3>
+          <p>管理正式学员的学习进度和课时</p>
+        </div>
+
+        <div class="module-card" id="salaryModule" onclick="showPage('salary')">
+          <div class="module-icon">💰</div>
+          <h3>教师薪资管理</h3>
+          <p>管理教师课时统计和薪资发放</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 移动端底部导航 -->
+  <div class="mobile-nav">
+    <div class="mobile-nav-item" id="navHome" onclick="handleMobileNav('home')">
+      <div class="mobile-nav-icon">🏠</div>
+      <div class="mobile-nav-text">首页</div>
+    </div>
+    <div class="mobile-nav-item" id="navTrial" onclick="handleMobileNav('trial')">
+      <div class="mobile-nav-icon">🎵</div>
+      <div class="mobile-nav-text">试听</div>
+    </div>
+    <div class="mobile-nav-item" id="navStudent" onclick="handleMobileNav('student')">
+      <div class="mobile-nav-icon">🎓</div>
+      <div class="mobile-nav-text">学员</div>
+    </div>
+    <div class="mobile-nav-item" id="navSettings" onclick="handleMobileNav('settings')">
+      <div class="mobile-nav-icon">👤</div>
+      <div class="mobile-nav-text">我的</div>
+    </div>
+  </div>
+
+  <!-- 用户设置页面 -->
+  <div id="settingsPage" class="manage-page" style="display: none;">
+    <header class="manage-header">
+      <div class="header-left">
+        <button class="back-btn" onclick="showPage('home')">←</button>
+        <h1 class="manage-title">👤 个人设置</h1>
+      </div>
+    </header>
+
+    <div class="manage-content">
+      <!-- 用户信息卡片 -->
+      <div class="detail-card">
+        <div class="profile-header">
+          <div class="profile-avatar" id="profileAvatar" onclick="changeAvatar()">
+            <img id="avatarImg" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23F5E6C8'/><circle cx='50' cy='40' r='20' fill='%23B8860B'/><path d='M20 90 Q50 60 80 90' fill='%23B8860B'/></svg>" alt="头像">
+            <div class="avatar-edit">✏️</div>
+          </div>
+          <input type="file" id="avatarInput" accept="image/*" style="display: none;" onchange="handleAvatarChange(event)">
+          <div class="profile-info">
+            <div class="profile-name" id="profileName">管理员</div>
+            <div class="profile-role" id="profileRole">管理员</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 基本信息 -->
+      <div class="detail-card">
+        <div class="detail-card-header">
+          <h3 class="detail-card-title">📝 基本信息</h3>
+          <button class="edit-btn" onclick="editBasicInfo()">✏️ 编辑</button>
+        </div>
+        <div class="info-row">
+          <div class="info-item">
+            <span class="info-label">用户名</span>
+            <span class="info-value" id="settingName">管理员</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">性别</span>
+            <span class="info-value" id="settingGender">未设置</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">手机号</span>
+            <span class="info-value" id="settingPhone">13811112222</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">身份</span>
+            <span class="info-value" id="settingRole">管理员</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 修改密码 -->
+      <div class="detail-card">
+        <div class="detail-card-header">
+          <h3 class="detail-card-title">🔐 修改密码</h3>
+          <button class="edit-btn" id="passwordEditBtn" onclick="togglePasswordForm()">修改密码</button>
+        </div>
+        <form class="settings-form" id="passwordForm" style="display: none;" onsubmit="handlePasswordChange(event)">
+          <div class="form-group">
+            <label>当前密码</label>
+            <input type="password" id="currentPassword" required placeholder="请输入当前密码">
+          </div>
+          <div class="form-group">
+            <label>新密码</label>
+            <input type="password" id="newPassword" required placeholder="8-15位数字、大小写字母、特殊字符" minlength="8" maxlength="15" oninput="validateSettingsPassword()">
+            <div class="password-strength" id="settingsPasswordStrength">
+              <div class="strength-bar"><div class="strength-fill" id="settingsStrengthFill"></div></div>
+              <span class="strength-text" id="settingsStrengthText">请输入新密码</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>确认新密码</label>
+            <input type="password" id="confirmNewPassword" required placeholder="请再次输入新密码">
+          </div>
+          <button type="submit" class="btn-primary">保存修改</button>
+        </form>
+      </div>
+
+      <!-- 安全设置 -->
+      <div class="detail-card danger-zone">
+        <div class="detail-card-header">
+          <h3 class="detail-card-title">⚠️ 危险区域</h3>
+        </div>
+        <div class="danger-action">
+          <div class="danger-info">
+            <div class="danger-title">注销账号</div>
+            <div class="danger-desc">注销后所有个人数据将被永久删除，无法恢复</div>
+          </div>
+          <button class="btn-danger" onclick="handleAccountCancellation()">注销账号</button>
+        </div>
+      </div>
+
+      <!-- 退出登录 -->
+      <button class="btn-logout" onclick="logout()">🔓 退出登录</button>
+    </div>
+  </div>
+
+  <!-- 试听学员管理页面 -->
+  <div id="trialPage" class="manage-page" style="display: none;">
+    <header class="manage-header">
+      <div class="header-left">
+        <button class="back-btn" onclick="showPage('home')">←</button>
+        <h1 class="manage-title">🎵 试听学员</h1>
+      </div>
+      <button class="add-btn" onclick="openModal('add')">
+        <span>+</span> 新增试听
+      </button>
+    </header>
+
+    <div class="manage-content">
+      <!-- 提醒横幅 -->
+      <div id="reminderBanner" class="reminder-banner" style="display: none;">
+        <span class="icon">🔔</span>
+        <span class="text">以下学员试听已超过3天，需要跟进</span>
+        <span id="reminderCount" class="count">0</span>
+      </div>
+
+      <!-- 筛选标签 -->
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all" onclick="filterStudents('all')">
+          全部 <span class="count" id="countAll">0</span>
+        </button>
+        <button class="filter-tab" data-filter="pending" onclick="filterStudents('pending')">
+          待跟进 <span class="count bell" id="countPending">0</span>
+        </button>
+        <button class="filter-tab" data-filter="converted" onclick="filterStudents('converted')">
+          已转化 <span class="count" id="countConverted">0</span>
+        </button>
+        <button class="filter-tab" data-filter="rejected" onclick="filterStudents('rejected')">
+          未转化 <span class="count" id="countRejected">0</span>
+        </button>
+      </div>
+
+      <!-- 学员列表 -->
+      <div id="studentList" class="student-list">
+        <!-- 动态生成 -->
+      </div>
+
+      <!-- 空状态 -->
+      <div id="emptyState" class="empty-state" style="display: none;">
+        <div class="icon">📭</div>
+        <p>暂无试听学员</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 正式学员管理页面 -->
+  <div id="studentPage" class="manage-page" style="display: none;">
+    <header class="manage-header">
+      <div class="header-left">
+        <button class="back-btn" onclick="showPage('home')">←</button>
+        <h1 class="manage-title">🎓 正式学员</h1>
+      </div>
+      <button class="add-btn" onclick="openAddStudentModal()">
+        <span>+</span> 新增学员
+      </button>
+    </header>
+    <div class="manage-content">
+      <!-- 搜索框 -->
+      <div class="search-box">
+        <input type="text" id="studentSearch" class="search-input" placeholder="🔍 搜索学员姓名或手机号" oninput="searchFormalStudents()">
+      </div>
+
+      <!-- 学员列表 -->
+      <div id="formalStudentList" class="student-list">
+        <!-- 动态生成 -->
+      </div>
+
+      <!-- 空状态 -->
+      <div id="formalEmptyState" class="empty-state" style="display: none;">
+        <div class="icon">�</div>
+        <p>暂无正式学员</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 学员详情页 -->
+  <div id="studentDetailPage" class="detail-page" style="display: none;">
+    <header class="detail-header">
+      <button class="back-btn" onclick="showPage('student')">←</button>
+      <h1 class="detail-title" id="detailTitle">学员详情</h1>
+      <button class="add-btn" onclick="openAddLessonModal()">
+        <span>+</span> 添加记录
+      </button>
+    </header>
+    <div class="manage-content">
+      <!-- 基本信息卡片 -->
+      <div class="detail-card" id="detailBasicInfo">
+        <!-- 动态生成 -->
+      </div>
+
+      <!-- 课程包卡片 -->
+      <div class="detail-card" id="detailCoursePackage">
+        <!-- 动态生成 -->
+      </div>
+
+      <!-- 上课记录卡片 -->
+      <div class="detail-card">
+        <div class="detail-card-header">
+          <h3 class="detail-card-title">📚 上课记录</h3>
+          <button class="renew-btn" onclick="openAddLessonModal()">+ 添加记录</button>
+        </div>
+        <div id="lessonRecords">
+          <!-- 动态生成 -->
+        </div>
+      </div>
+
+      <!-- 缴费历史卡片 -->
+      <div class="detail-card">
+        <h3 class="detail-card-title">💰 缴费历史</h3>
+        <div id="feeHistory">
+          <!-- 动态生成 -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 教师薪资管理页面 -->
+  <div id="salaryPage" class="manage-page" style="display: none;">
+    <header class="manage-header">
+      <div class="header-left">
+        <button class="back-btn" onclick="showPage('home')">←</button>
+        <h1 class="manage-title">💰 教师薪资</h1>
+      </div>
+      <button class="add-btn" onclick="openAddTeacherModal()">
+        <span>+</span> 新增教师
+      </button>
+    </header>
+    <div class="manage-content">
+      <!-- 角色切换（仅演示用，实际系统中根据登录角色显示） -->
+      <div class="role-switch" id="roleSwitch">
+        <button class="role-btn active" onclick="switchRole('admin')">👨‍💼 管理员视角</button>
+        <button class="role-btn" onclick="switchRole('teacher')">👨‍🏫 教师视角</button>
+      </div>
+
+      <!-- 管理员视图：教师列表 -->
+      <div id="adminTeacherView">
+        <div id="adminTeacherList">
+          <!-- 动态生成 -->
+        </div>
+        <div id="adminEmptyState" class="empty-state" style="display: none;">
+          <div class="icon">�‍🏫</div>
+          <p>暂无教师信息</p>
+        </div>
+      </div>
+
+      <!-- 教师视图：我的课时统计 -->
+      <div id="teacherView" style="display: none;">
+        <div id="myStats">
+          <!-- 动态生成 -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 教师详情页 -->
+  <div id="teacherDetailPage" class="teacher-detail-page" style="display: none;">
+    <header class="detail-header">
+      <button class="back-btn" onclick="showPage('salary')">←</button>
+      <h1 class="detail-title" id="teacherDetailTitle">教师详情</h1>
+      <button class="renew-btn" id="addSalaryBtn" onclick="openSalaryRecordModal()">+ 添加薪资记录</button>
+    </header>
+    <div class="manage-content">
+      <!-- 基本信息卡片 -->
+      <div class="detail-card" id="teacherBasicInfo">
+        <!-- 动态生成 -->
+      </div>
+
+      <!-- 本月课时明细卡片 -->
+      <div class="detail-card" id="teacherMonthStats">
+        <!-- 动态生成 -->
+      </div>
+
+      <!-- 上课记录卡片 -->
+      <div class="detail-card" id="teacherLessonRecords">
+        <!-- 动态生成 -->
+      </div>
+
+      <!-- 薪资记录卡片（仅管理员可见） -->
+      <div class="detail-card" id="teacherSalaryRecords">
+        <!-- 动态生成 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 薪资结算模态框 -->
+  <div id="salaryModal" class="modal-overlay" onclick="closeSalaryModalOnOverlay(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="salaryModalTitle">薪资结算</h3>
+        <button class="modal-close" onclick="closeSalaryModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="salaryForm" onsubmit="handleSalarySubmit(event)">
+          <input type="hidden" id="salaryTeacherId" value="">
+
+          <div class="form-group">
+            <label>📅 结算月份</label>
+            <select id="salaryMonth" required>
+              <option value="">请选择月份</option>
+              <option value="2025年5月">2025年5月</option>
+              <option value="2025年4月">2025年4月</option>
+              <option value="2025年3月">2025年3月</option>
+              <option value="2025年2月">2025年2月</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>📊 本月课时</label>
+            <div id="salaryHoursDisplay" style="padding: 0.75rem 1rem; background: var(--bg); border-radius: 10px; font-weight: 500;">
+              0 课时（自动统计）
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>💵 应发金额（元）</label>
+            <input type="number" id="salaryAmount" required min="0" placeholder="请输入金额">
+          </div>
+
+          <div class="form-group">
+            <label>📅 发放日期</label>
+            <input type="date" id="salaryDate" required>
+          </div>
+
+          <div class="form-group">
+            <label>📝 备注</label>
+            <textarea id="salaryRemark" rows="2" placeholder="如：扣款、奖金说明等"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>✅ 结算状态</label>
+            <div style="display: flex; gap: 1.5rem; margin-top: 0.5rem;">
+              <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="radio" name="salaryStatus" value="unpaid" id="statusUnpaid">
+                <span>⚪ 未结算</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="radio" name="salaryStatus" value="paid" id="statusPaid" checked>
+                <span>✅ 已结算</span>
+              </label>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeSalaryModal()">取消</button>
+        <button class="btn-submit" onclick="document.getElementById('salaryForm').requestSubmit()">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增教师模态框 -->
+  <div id="addTeacherModal" class="modal-overlay" onclick="closeAddTeacherModalOnOverlay(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="addTeacherModalTitle">新增教师</h3>
+        <button class="modal-close" onclick="closeAddTeacherModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="addTeacherForm" onsubmit="handleAddTeacherSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>教师姓名 <span class="required">*</span></label>
+              <input type="text" id="teacherName" required placeholder="请输入姓名">
+            </div>
+            <div class="form-group">
+              <label>联系方式 <span class="required">*</span></label>
+              <input type="tel" id="teacherPhone" required placeholder="手机号">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>任教课程 <span class="required">*</span></label>
+            <div style="display: flex; gap: 0.5rem;">
+              <select id="teacherCourse1" required>
+                <option value="">请选择课程1</option>
+                <option value="钢琴">钢琴</option>
+                <option value="声乐">声乐</option>
+                <option value="吉他">吉他</option>
+                <option value="小提琴">小提琴</option>
+                <option value="架子鼓">架子鼓</option>
+              </select>
+              <select id="teacherCourse2">
+                <option value="">请选择课程2（可选）</option>
+                <option value="钢琴">钢琴</option>
+                <option value="声乐">声乐</option>
+                <option value="吉他">吉他</option>
+                <option value="小提琴">小提琴</option>
+                <option value="架子鼓">架子鼓</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>入职日期 <span class="required">*</span></label>
+            <input type="date" id="teacherJoinDate" required>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeAddTeacherModal()">取消</button>
+        <button class="btn-submit" onclick="document.getElementById('addTeacherForm').requestSubmit()">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增/编辑模态框 -->
+  <div id="modal" class="modal-overlay" onclick="closeModalOnOverlay(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">新增试听学员</h3>
+        <button class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="studentForm" onsubmit="handleSubmit(event)">
+          <input type="hidden" id="editId" value="">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>姓名 <span class="required">*</span></label>
+              <input type="text" id="name" required placeholder="请输入姓名">
+            </div>
+            <div class="form-group">
+              <label>性别 <span class="required">*</span></label>
+              <select id="gender" required>
+                <option value="">请选择</option>
+                <option value="男">男</option>
+                <option value="女">女</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>年龄 <span class="required">*</span></label>
+              <input type="number" id="age" required min="1" max="100" placeholder="年龄">
+            </div>
+            <div class="form-group">
+              <label>联系方式 <span class="required">*</span></label>
+              <input type="tel" id="phone" required placeholder="手机号">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>试听日期 <span class="required">*</span></label>
+              <input type="date" id="trialDate" required>
+            </div>
+            <div class="form-group">
+              <label>意向课程 <span class="required">*</span></label>
+              <select id="course" required>
+                <option value="">请选择</option>
+                <option value="钢琴">钢琴</option>
+                <option value="声乐">声乐</option>
+                <option value="吉他">吉他</option>
+                <option value="小提琴">小提琴</option>
+                <option value="架子鼓">架子鼓</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>试听教师 <span class="required">*</span></label>
+            <select id="teacher" required>
+              <option value="">请选择教师</option>
+              <option value="李老师">李老师</option>
+              <option value="王老师">王老师</option>
+              <option value="张老师">张老师</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>转化状态 <span class="required">*</span></label>
+            <select id="status" required>
+              <option value="pending">待跟进</option>
+              <option value="converted">已转化</option>
+              <option value="rejected">未转化</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>备注</label>
+            <textarea id="remark" rows="3" placeholder="试听评价、跟进记录等"></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeModal()">取消</button>
+        <button class="btn-submit" onclick="document.getElementById('studentForm').requestSubmit()">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增正式学员模态框 -->
+  <div id="addStudentModal" class="modal-overlay" onclick="closeAddStudentModalOnOverlay(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="addStudentModalTitle">新增正式学员</h3>
+        <button class="modal-close" onclick="closeAddStudentModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="addStudentForm" onsubmit="handleAddStudentSubmit(event)">
+          <input type="hidden" id="addStudentId" value="">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>姓名 <span class="required">*</span></label>
+              <input type="text" id="addStudentName" required placeholder="请输入姓名">
+            </div>
+            <div class="form-group">
+              <label>性别 <span class="required">*</span></label>
+              <select id="addStudentGender" required>
+                <option value="">请选择</option>
+                <option value="男">男</option>
+                <option value="女">女</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>年龄 <span class="required">*</span></label>
+              <input type="number" id="addStudentAge" required min="1" max="100" placeholder="年龄">
+            </div>
+            <div class="form-group">
+              <label>联系方式 <span class="required">*</span></label>
+              <input type="tel" id="addStudentPhone" required placeholder="手机号">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>报名日期 <span class="required">*</span></label>
+            <input type="date" id="addStudentEnrollDate" required>
+          </div>
+
+          <div class="form-group">
+            <label>在读课程 <span class="required">*</span></label>
+            <div style="display: flex; gap: 0.5rem;">
+              <select id="addStudentCourse1" required>
+                <option value="">请选择课程1</option>
+                <option value="钢琴">钢琴</option>
+                <option value="声乐">声乐</option>
+                <option value="吉他">吉他</option>
+                <option value="小提琴">小提琴</option>
+                <option value="架子鼓">架子鼓</option>
+              </select>
+              <select id="addStudentCourse2">
+                <option value="">请选择课程2（可选）</option>
+                <option value="钢琴">钢琴</option>
+                <option value="声乐">声乐</option>
+                <option value="吉他">吉他</option>
+                <option value="小提琴">小提琴</option>
+                <option value="架子鼓">架子鼓</option>
+              </select>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeAddStudentModal()">取消</button>
+        <button class="btn-submit" onclick="document.getElementById('addStudentForm').requestSubmit()">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 添加上课记录模态框 -->
+  <div id="addLessonModal" class="modal-overlay" onclick="closeAddLessonModalOnOverlay(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="addLessonModalTitle">添加上课记录</h3>
+        <button class="modal-close" onclick="closeAddLessonModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="addLessonForm" onsubmit="handleAddLessonSubmit(event)">
+          <input type="hidden" id="lessonStudentId" value="">
+
+          <div class="form-group">
+            <label>📅 上课日期 <span class="required">*</span></label>
+            <input type="date" id="lessonDate" required>
+          </div>
+
+          <div class="form-group">
+            <label>🎹 课程类型 <span class="required">*</span></label>
+            <select id="lessonCourse" required>
+              <option value="">请选择课程</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>👨‍🏫 授课教师 <span class="required">*</span></label>
+            <select id="lessonTeacher" required>
+              <option value="">请选择教师</option>
+              <option value="李老师">李老师</option>
+              <option value="王老师">王老师</option>
+              <option value="张老师">张老师</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>📖 课程内容（曲目） <span class="required">*</span></label>
+            <input type="text" id="lessonContent" required placeholder="如：《小奏鸣曲》">
+          </div>
+
+          <div class="form-group">
+            <label>📍 学习进度 <span class="required">*</span></label>
+            <textarea id="lessonProgress" rows="2" required placeholder="如：第二乐章第1-8小节"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>⏱️ 消耗课时 <span class="required">*</span></label>
+            <input type="number" id="lessonHours" required min="0.5" max="3" step="0.5" value="1" placeholder="课时数">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeAddLessonModal()">取消</button>
+        <button class="btn-submit" onclick="document.getElementById('addLessonForm').requestSubmit()">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 示例数据
+    let students = [
+      {
+        id: 1,
+        name: '张小雨',
+        gender: '女',
+        age: 8,
+        phone: '138-1234-5678',
+        trialDate: '2025-05-18',
+        course: '钢琴',
+        teacher: '李老师',
+        status: 'pending',
+        remark: '对钢琴很有兴趣'
+      },
+      {
+        id: 2,
+        name: '李明轩',
+        gender: '男',
+        age: 10,
+        phone: '139-8765-4321',
+        trialDate: '2025-05-15',
+        course: '声乐',
+        teacher: '王老师',
+        status: 'converted',
+        remark: '音色条件不错'
+      },
+      {
+        id: 3,
+        name: '王子怡',
+        gender: '女',
+        age: 12,
+        phone: '137-5555-8888',
+        trialDate: '2025-05-10',
+        course: '吉他',
+        teacher: '张老师',
+        status: 'rejected',
+        remark: '时间冲突'
+      }
+    ];
+
+    // ==================== 正式学员管理数据 ====================
+    let formalStudents = [
+      {
+        id: 1,
+        name: '张小雨',
+        gender: '女',
+        age: 8,
+        phone: '138-1234-5678',
+        enrollDate: '2025-03-01',
+        courses: ['钢琴'],
+        coursePackages: [
+          {
+            type: '钢琴',
+            totalHours: 30,
+            usedHours: 27,
+            remainingHours: 3,
+            purchaseDate: '2025-03-01',
+            amount: 3000
+          }
+        ],
+        lessons: [
+          { date: '2025-05-20', course: '钢琴', teacher: '李老师', content: '《小奏鸣曲》', progress: '第二乐章第1-8小节', hours: 1 },
+          { date: '2025-05-18', course: '钢琴', teacher: '李老师', content: '《拜厄》练习曲', progress: 'No.60完成', hours: 1 },
+          { date: '2025-05-15', course: '钢琴', teacher: '李老师', content: '音阶练习', progress: 'C大调三个八度', hours: 1 }
+        ]
+      },
+      {
+        id: 2,
+        name: '李明轩',
+        gender: '男',
+        age: 10,
+        phone: '139-8765-4321',
+        enrollDate: '2025-04-15',
+        courses: ['声乐', '钢琴'],
+        coursePackages: [
+          {
+            type: '声乐',
+            totalHours: 10,
+            usedHours: 2,
+            remainingHours: 8,
+            purchaseDate: '2025-04-15',
+            amount: 2000
+          },
+          {
+            type: '钢琴',
+            totalHours: 20,
+            usedHours: 8,
+            remainingHours: 12,
+            purchaseDate: '2025-04-15',
+            amount: 3000
+          }
+        ],
+        lessons: [
+          { date: '2025-05-19', course: '声乐', teacher: '王老师', content: '气息练习', progress: '胸腹式联合呼吸法', hours: 1 },
+          { date: '2025-05-17', course: '钢琴', teacher: '李老师', content: '《小星星变奏曲》', progress: '主题部分完成', hours: 1 }
+        ]
+      },
+      {
+        id: 3,
+        name: '王子怡',
+        gender: '女',
+        age: 12,
+        phone: '137-5555-8888',
+        enrollDate: '2025-02-01',
+        courses: ['吉他'],
+        coursePackages: [
+          {
+            type: '吉他',
+            totalHours: 20,
+            usedHours: 15,
+            remainingHours: 5,
+            purchaseDate: '2025-02-01',
+            amount: 2400
+          }
+        ],
+        lessons: [
+          { date: '2025-05-21', course: '吉他', teacher: '张老师', content: '《成都》弹唱', progress: '副歌部分', hours: 1 }
+        ]
+      }
+    ];
+
+    // ==================== 教师薪资管理数据 ====================
+    let teachers = [
+      {
+        id: 1,
+        name: '李老师',
+        phone: '138-1111-2222',
+        courses: ['钢琴', '声乐'],
+        joinDate: '2024-09-01',
+        thisMonthHours: { '钢琴': 15, '声乐': 8 },
+        historyHours: [
+          { month: '2025年4月', hours: 28 },
+          { month: '2025年3月', hours: 25 },
+          { month: '2025年2月', hours: 22 }
+        ],
+        salaryStatus: 'unpaid',
+        salaryRecords: [
+          { month: '2025年4月', hours: 28, amount: 5600, date: '2025-05-05', status: 'paid' },
+          { month: '2025年3月', hours: 25, amount: 5000, date: '2025-04-05', status: 'paid' }
+        ],
+        lessonRecords: [
+          { date: '2025-05-20', student: '张小雨', course: '钢琴', content: '《小奏鸣曲》', hours: 1 },
+          { date: '2025-05-20', student: '李明轩', course: '声乐', content: '发声练习', hours: 1 },
+          { date: '2025-05-18', student: '张小雨', course: '钢琴', content: '《拜厄》练习曲', hours: 1 },
+          { date: '2025-05-15', student: '王子怡', course: '吉他', content: '和弦练习', hours: 1 }
+        ]
+      },
+      {
+        id: 2,
+        name: '王老师',
+        phone: '139-3333-4444',
+        courses: ['声乐'],
+        joinDate: '2025-01-15',
+        thisMonthHours: { '声乐': 18 },
+        historyHours: [
+          { month: '2025年4月', hours: 20 },
+          { month: '2025年3月', hours: 18 }
+        ],
+        salaryStatus: 'unpaid',
+        salaryRecords: [],
+        lessonRecords: [
+          { date: '2025-05-19', student: '李明轩', course: '声乐', content: '气息练习', hours: 1 },
+          { date: '2025-05-17', student: '王小蒙', course: '声乐', content: '音阶练习', hours: 1 }
+        ]
+      },
+      {
+        id: 3,
+        name: '张老师',
+        phone: '137-5555-6666',
+        courses: ['吉他'],
+        joinDate: '2025-03-01',
+        thisMonthHours: { '吉他': 12 },
+        historyHours: [
+          { month: '2025年4月', hours: 15 }
+        ],
+        salaryStatus: 'paid',
+        salaryRecords: [
+          { month: '2025年4月', hours: 15, amount: 3000, date: '2025-05-05', status: 'paid' }
+        ],
+        lessonRecords: [
+          { date: '2025-05-21', student: '王子怡', course: '吉他', content: '《成都》弹唱', hours: 1 }
+        ]
+      }
+    ];
+
+    let currentFilter = 'all';
+    let editingId = null;
+    let currentStudentId = null;
+    let searchKeyword = '';
+    let currentTeacherId = null;
+    
+    // 用户状态
+    let currentRole = 'admin';
+    let currentUser = { phone: '13811112222', password: 'Admin@123', role: 'admin', name: '管理员' };
+
+    // 退出登录
+    function logout() {
+      if (confirm('确定要退出登录吗？')) {
+        doLogout();
+      }
+    }
+
+    function doLogout() {
+      if (idleTimer) {
+        clearTimeout(idleTimer);
+        idleTimer = null;
+      }
+      currentRole = 'admin';
+      currentUser = null;
+      
+      // 清除 localStorage 中的登录状态
+      localStorage.removeItem('music_login_user');
+      
+      document.querySelectorAll('.home-page, .manage-page, .detail-page, .teacher-detail-page').forEach(p => {
+        p.style.display = 'none';
+      });
+      document.getElementById('loginPage').style.display = 'flex';
+      switchLoginTab('password');
+      // 重置表单（先检查元素是否存在）
+      const passwordForm = document.getElementById('passwordLoginForm');
+      const phoneForm = document.getElementById('phoneLoginForm');
+      if (passwordForm) passwordForm.reset();
+      if (phoneForm) phoneForm.reset();
+    }
+
+    // 页面导航
+    function showPage(page) {
+      // 隐藏所有页面
+      document.querySelectorAll('.home-page, .manage-page, .detail-page, .teacher-detail-page, .login-page').forEach(p => {
+        p.style.display = 'none';
+      });
+
+      if (page === 'home') {
+        document.getElementById('homePage').style.display = 'flex';
+      } else if (page === 'trial') {
+        document.getElementById('trialPage').style.display = 'block';
+        renderStudents();
+      } else if (page === 'student') {
+        document.getElementById('studentPage').style.display = 'block';
+        renderFormalStudents();
+      } else if (page === 'studentDetail') {
+        document.getElementById('studentDetailPage').style.display = 'block';
+      } else if (page === 'salary') {
+        document.getElementById('salaryPage').style.display = 'block';
+        renderTeacherView();
+      } else if (page === 'teacherDetail') {
+        document.getElementById('teacherDetailPage').style.display = 'block';
+      } else if (page === 'settings') {
+        document.getElementById('settingsPage').style.display = 'block';
+        renderSettings();
+      } else if (page === 'login') {
+        document.getElementById('loginPage').style.display = 'block';
+      }
+    }
+
+    // 渲染学员列表
+    function renderStudents() {
+      console.log('renderStudents called');
+      console.log('students array:', students);
+      console.log('currentFilter:', currentFilter);
+      
+      const filtered = currentFilter === 'all'
+        ? students
+        : students.filter(s => s.status === currentFilter);
+      
+      console.log('filtered students:', filtered);
+
+      const list = document.getElementById('studentList');
+      const emptyState = document.getElementById('emptyState');
+      
+      console.log('studentList element:', list);
+
+      // 更新计数
+      document.getElementById('countAll').textContent = students.length;
+      document.getElementById('countPending').textContent = students.filter(s => s.status === 'pending').length;
+      document.getElementById('countConverted').textContent = students.filter(s => s.status === 'converted').length;
+      document.getElementById('countRejected').textContent = students.filter(s => s.status === 'rejected').length;
+
+      // 检查需要跟进的学员（试听超过3天）
+      const now = new Date();
+      const pendingList = students.filter(s => {
+        if (s.status !== 'pending') return false;
+        const trialDate = new Date(s.trialDate);
+        const diff = Math.floor((now - trialDate) / (1000 * 60 * 60 * 24));
+        return diff >= 3;
+      });
+
+      const reminderBanner = document.getElementById('reminderBanner');
+      if (pendingList.length > 0) {
+        reminderBanner.style.display = 'flex';
+        document.getElementById('reminderCount').textContent = pendingList.length;
+      } else {
+        reminderBanner.style.display = 'none';
+      }
+
+      if (filtered.length === 0) {
+        list.innerHTML = '';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+
+      // 清空列表
+      list.innerHTML = '';
+      
+      // 逐个添加学员卡片
+      filtered.forEach(student => {
+        const trialDate = new Date(student.trialDate);
+        const now = new Date();
+        const daysSinceTrial = Math.floor((now - trialDate) / (1000 * 60 * 60 * 24));
+
+        let statusText, statusClass;
+        if (student.status === 'pending') {
+          statusText = daysSinceTrial >= 3 ? '⏰ 距今' + daysSinceTrial + '天 - 待跟进' : '⏰ 待跟进';
+          statusClass = 'status-pending';
+        } else if (student.status === 'converted') {
+          statusText = '✅ 已转化';
+          statusClass = 'status-converted';
+        } else {
+          statusText = '❌ 未转化';
+          statusClass = 'status-rejected';
+        }
+
+        const genderIcon = student.gender === '男' ? '👦' : '👧';
+        const phone = student.phone.replace(/\D/g, '');
+        const maskedPhone = phone.length === 11 ? phone.slice(0, 3) + '****' + phone.slice(7) : student.phone;
+
+        const card = document.createElement('div');
+        card.className = 'student-card';
+        card.innerHTML = `
+          <div class="card-header">
+            <div class="student-info">
+              <h4>${genderIcon} ${student.name} ${student.age}岁 ${student.gender}</h4>
+              <p class="meta">📱 ${maskedPhone}</p>
+            </div>
+            <span class="status-badge ${statusClass}">${statusText}</span>
+          </div>
+          <div class="card-body">
+            <div class="info-item">
+              <span class="icon">🎹</span>
+              <span>意向课程：${student.course}</span>
+            </div>
+            <div class="info-item">
+              <span class="icon">👨‍🏫</span>
+              <span>${student.teacher}</span>
+            </div>
+            <div class="info-item">
+              <span class="icon">📅</span>
+              <span>试听日期：${student.trialDate}</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button class="card-btn btn-edit" onclick="editStudent(${student.id})">📝 编辑</button>
+            <button class="card-btn btn-delete" onclick="deleteStudent(${student.id})">🗑️ 删除</button>
+          </div>
+        `;
+        
+        if (student.status !== 'converted') {
+          const convertBtn = document.createElement('button');
+          convertBtn.className = 'card-btn btn-convert';
+          convertBtn.onclick = function() { convertStudent(student.id); };
+          convertBtn.innerHTML = '✅ 转为正式学员';
+          card.querySelector('.card-footer').insertBefore(convertBtn, card.querySelector('.btn-delete'));
+        }
+        
+        if (student.remark) {
+          const remarkDiv = document.createElement('div');
+          remarkDiv.className = 'info-item';
+          remarkDiv.innerHTML = '<span class="icon">📝</span><span>' + student.remark + '</span>';
+          card.querySelector('.card-body').appendChild(remarkDiv);
+        }
+        
+        list.appendChild(card);
+      });
+    }
+
+    // 筛选学员
+    function filterStudents(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.filter === filter);
+      });
+      renderStudents();
+    }
+
+    // 打开模态框
+    function openModal(mode, id = null) {
+      const modal = document.getElementById('modal');
+      const modalTitle = document.getElementById('modalTitle');
+      const form = document.getElementById('studentForm');
+
+      form.reset();
+      document.getElementById('editId').value = '';
+      editingId = null;
+
+      if (mode === 'add') {
+        modalTitle.textContent = '新增试听学员';
+        document.getElementById('trialDate').value = new Date().toISOString().split('T')[0];
+      } else if (mode === 'edit' && id) {
+        modalTitle.textContent = '编辑试听学员';
+        const student = students.find(s => s.id === id);
+        if (student) {
+          editingId = id;
+          document.getElementById('editId').value = id;
+          document.getElementById('name').value = student.name;
+          document.getElementById('gender').value = student.gender;
+          document.getElementById('age').value = student.age;
+          document.getElementById('phone').value = student.phone;
+          document.getElementById('trialDate').value = student.trialDate;
+          document.getElementById('course').value = student.course;
+          document.getElementById('teacher').value = student.teacher;
+          document.getElementById('status').value = student.status;
+          document.getElementById('remark').value = student.remark || '';
+        }
+      }
+
+      modal.classList.add('active');
+    }
+
+    // 关闭模态框
+    function closeModal() {
+      document.getElementById('modal').classList.remove('active');
+    }
+
+    function closeModalOnOverlay(event) {
+      if (event.target === event.currentTarget) {
+        closeModal();
+      }
+    }
+
+    // 编辑学员
+    function editStudent(id) {
+      openModal('edit', id);
+    }
+
+    // 删除学员
+    function deleteStudent(id) {
+      if (confirm('确定要删除这条记录吗？')) {
+        students = students.filter(s => s.id !== id);
+        renderStudents();
+      }
+    }
+
+    // 转为正式学员
+    function convertStudent(id) {
+      const student = students.find(s => s.id === id);
+      if (student) {
+        if (confirm(`确定要将 ${student.name} 转为正式学员吗？`)) {
+          student.status = 'converted';
+          renderStudents();
+          alert('已成功转为正式学员！');
+        }
+      }
+    }
+
+    // 表单提交
+    function handleSubmit(event) {
+      event.preventDefault();
+
+      const formData = {
+        id: editingId || Date.now(),
+        name: document.getElementById('name').value,
+        gender: document.getElementById('gender').value,
+        age: parseInt(document.getElementById('age').value),
+        phone: document.getElementById('phone').value,
+        trialDate: document.getElementById('trialDate').value,
+        course: document.getElementById('course').value,
+        teacher: document.getElementById('teacher').value,
+        status: document.getElementById('status').value,
+        remark: document.getElementById('remark').value
+      };
+
+      if (editingId) {
+        // 编辑模式
+        const index = students.findIndex(s => s.id === editingId);
+        if (index !== -1) {
+          students[index] = formData;
+        }
+      } else {
+        // 新增模式
+        students.unshift(formData);
+      }
+
+      closeModal();
+      renderStudents();
+    }
+
+    // 初始化
+    showPage('home');
+
+    // 搜索正式学员
+    function searchFormalStudents() {
+      searchKeyword = document.getElementById('studentSearch').value.toLowerCase();
+      renderFormalStudents();
+    }
+
+    // 渲染正式学员列表
+    function renderFormalStudents() {
+      console.log('renderFormalStudents called');
+      console.log('formalStudents:', formalStudents);
+      
+      let filtered = formalStudents;
+      
+      if (searchKeyword) {
+        filtered = formalStudents.filter(s => 
+          s.name.toLowerCase().includes(searchKeyword) || 
+          s.phone.includes(searchKeyword)
+        );
+      }
+
+      const list = document.getElementById('formalStudentList');
+      const emptyState = document.getElementById('formalEmptyState');
+
+      if (filtered.length === 0) {
+        list.innerHTML = '';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+      list.innerHTML = '';
+
+      filtered.forEach(student => {
+        const genderIcon = student.gender === '男' ? '👦' : '👧';
+        const phone = student.phone.replace(/\D/g, '');
+        const maskedPhone = phone.length === 11 ? phone.slice(0, 3) + '****' + phone.slice(7) : student.phone;
+        
+        const hasWarning = student.coursePackages.some(p => p.remainingHours <= 3);
+
+        const card = document.createElement('div');
+        card.className = 'formal-student-card';
+        card.onclick = function() { showStudentDetail(student.id); };
+        
+        let coursesHtml = '';
+        student.courses.forEach(course => {
+          const pkg = student.coursePackages.find(p => p.type === course);
+          const progress = pkg ? Math.round((pkg.remainingHours / pkg.totalHours) * 100) : 0;
+          const isWarning = pkg && pkg.remainingHours <= 3;
+          
+          coursesHtml += `
+            <div class="progress-item">
+              <div class="progress-header">
+                <span>🎹 ${course}</span>
+                <span${isWarning ? ' style="color: var(--danger); font-weight: 600;"' : ''}>
+                  ${isWarning ? '⚠️ ' : ''}剩余 ${pkg.remainingHours}/${pkg.totalHours} 课时
+                </span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill ${isWarning ? 'warning' : ''}" style="width: ${progress}%"></div>
+              </div>
+            </div>
+          `;
+        });
+
+        const latestFee = student.coursePackages[0];
+        const feeHtml = latestFee ? `
+          <div class="fee-info">
+            <span>💰</span>
+            <span>最近缴费：${latestFee.purchaseDate}  ${latestFee.amount}元</span>
+          </div>
+        ` : '';
+
+        card.innerHTML = `
+          <div class="student-header">
+            <div>
+              <div class="student-name">${genderIcon} ${student.name} ${student.age}岁 ${student.gender}</div>
+              <div class="student-meta">📱 ${maskedPhone}</div>
+            </div>
+            ${hasWarning ? '<span style="color: var(--danger); font-size: 1.2rem;">⚠️</span>' : ''}
+          </div>
+          
+          <div class="course-progress">
+            ${coursesHtml}
+          </div>
+          
+          ${feeHtml}
+          
+          <div class="view-detail-btn">查看详情 →</div>
+        `;
+        
+        list.appendChild(card);
+      });
+    }
+
+    // 显示学员详情
+    function showStudentDetail(studentId) {
+      currentStudentId = studentId;
+      const student = formalStudents.find(s => s.id === studentId);
+      
+      if (!student) return;
+
+      document.getElementById('detailTitle').textContent = `${student.name}的学习档案`;
+
+      // 基本信息卡片
+      const genderIcon = student.gender === '男' ? '👦' : '👧';
+      document.getElementById('detailBasicInfo').innerHTML = `
+        <div class="detail-card-header">
+          <h3 class="detail-card-title">${genderIcon} 基本信息</h3>
+          <button class="edit-btn" onclick="editStudentInfo(${studentId})">✏️ 编辑</button>
+        </div>
+        <div class="info-row">
+          <div><span class="info-label">姓名：</span>${student.name}</div>
+          <div><span class="info-label">性别：</span>${student.gender}</div>
+          <div><span class="info-label">年龄：</span>${student.age}岁</div>
+          <div><span class="info-label">联系方式：</span>📱 ${formatPhone(student.phone)}</div>
+          <div><span class="info-label">报名日期：</span>${student.enrollDate}</div>
+          <div><span class="info-label">在读课程：</span>${student.courses.join('、')}</div>
+        </div>
+      `;
+
+      // 课程包卡片
+      const coursePackagesHtml = student.coursePackages.map(pkg => {
+        const progress = Math.round((pkg.remainingHours / pkg.totalHours) * 100);
+        const isWarning = pkg.remainingHours <= 3;
+        
+        return `
+          <div class="detail-card" style="margin-bottom: 1rem;">
+            <div class="detail-card-header">
+              <h3 class="detail-card-title">🎹 ${pkg.type}课程</h3>
+              <button class="renew-btn" onclick="renewCourse(${studentId}, '${pkg.type}')">💳 续费</button>
+            </div>
+            <div style="margin-bottom: 0.5rem;">
+              <span${isWarning ? ' style="color: var(--danger); font-weight: 600;"' : ''}>
+                ${isWarning ? '⚠️ ' : ''}剩余课时：${pkg.remainingHours} / ${pkg.totalHours}
+              </span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill ${isWarning ? 'warning' : ''}" style="width: ${progress}%"></div>
+            </div>
+            <div style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-secondary);">
+              购买日期：${pkg.purchaseDate} | 金额：${pkg.amount}元
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('detailCoursePackage').innerHTML = coursePackagesHtml;
+
+      // 上课记录
+      const lessonsHtml = student.lessons.length > 0 ? student.lessons.map(lesson => `
+        <div class="lesson-record">
+          <div class="lesson-date">📅 ${lesson.date}</div>
+          <div class="lesson-meta">
+            <span>👨‍🏫 ${lesson.teacher}</span>
+            <span>🎹 ${lesson.course}</span>
+            <span>⏱️ 消耗 ${lesson.hours} 课时</span>
+          </div>
+          <div class="lesson-content">
+            <div>📖 ${lesson.content}</div>
+            <div style="color: var(--text-secondary); font-size: 0.85rem;">📍 ${lesson.progress}</div>
+          </div>
+        </div>
+      `).join('') : '<div style="text-align: center; padding: 2rem; color: var(--text-secondary);">暂无上课记录</div>';
+
+      document.getElementById('lessonRecords').innerHTML = lessonsHtml;
+
+      // 缴费历史
+      const feeHistoryHtml = student.coursePackages.map(pkg => `
+        <div class="fee-history-item">
+          <div class="fee-date">📅 ${pkg.purchaseDate}</div>
+          <div class="fee-amount">💵 金额：${pkg.amount}元</div>
+          <div class="fee-detail">📦 购买：${pkg.totalHours}课时 ${pkg.type}课程</div>
+        </div>
+      `).join('');
+
+      document.getElementById('feeHistory').innerHTML = feeHistoryHtml;
+
+      showPage('studentDetail');
+    }
+
+    // 打开新增学员模态框
+    function openAddStudentModal() {
+      document.getElementById('addStudentForm').reset();
+      document.getElementById('addStudentId').value = '';
+      document.getElementById('addStudentEnrollDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('addStudentModal').classList.add('active');
+    }
+
+    // 关闭新增学员模态框
+    function closeAddStudentModal() {
+      document.getElementById('addStudentModal').classList.remove('active');
+    }
+
+    function closeAddStudentModalOnOverlay(event) {
+      if (event.target === event.currentTarget) {
+        closeAddStudentModal();
+      }
+    }
+
+    // 新增学员提交
+    function handleAddStudentSubmit(event) {
+      event.preventDefault();
+
+      const course1 = document.getElementById('addStudentCourse1').value;
+      const course2 = document.getElementById('addStudentCourse2').value;
+      const courses = [course1];
+      if (course2 && course2 !== course1) {
+        courses.push(course2);
+      }
+
+      const newStudent = {
+        id: Date.now(),
+        name: document.getElementById('addStudentName').value,
+        gender: document.getElementById('addStudentGender').value,
+        age: parseInt(document.getElementById('addStudentAge').value),
+        phone: document.getElementById('addStudentPhone').value,
+        enrollDate: document.getElementById('addStudentEnrollDate').value,
+        courses: courses,
+        coursePackages: courses.map(course => ({
+          type: course,
+          totalHours: 20,
+          usedHours: 0,
+          remainingHours: 20,
+          purchaseDate: document.getElementById('addStudentEnrollDate').value,
+          amount: 2000
+        })),
+        lessons: []
+      };
+
+      formalStudents.unshift(newStudent);
+      closeAddStudentModal();
+      renderFormalStudents();
+      alert('新增学员成功！');
+    }
+
+    // 打开添加上课记录模态框
+    function openAddLessonModal() {
+      if (!currentStudentId) {
+        alert('请先选择学员');
+        return;
+      }
+
+      const student = formalStudents.find(s => s.id === currentStudentId);
+      const courseSelect = document.getElementById('lessonCourse');
+      courseSelect.innerHTML = '<option value="">请选择课程</option>' + 
+        student.courses.map(course => `<option value="${course}">${course}</option>`).join('');
+
+      document.getElementById('addLessonForm').reset();
+      document.getElementById('lessonStudentId').value = currentStudentId;
+      document.getElementById('lessonDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('lessonHours').value = 1;
+      document.getElementById('addLessonModal').classList.add('active');
+    }
+
+    // 关闭添加上课记录模态框
+    function closeAddLessonModal() {
+      document.getElementById('addLessonModal').classList.remove('active');
+    }
+
+    function closeAddLessonModalOnOverlay(event) {
+      if (event.target === event.currentTarget) {
+        closeAddLessonModal();
+      }
+    }
+
+    // 添加上课记录提交
+    function handleAddLessonSubmit(event) {
+      event.preventDefault();
+
+      const studentId = parseInt(document.getElementById('lessonStudentId').value);
+      const course = document.getElementById('lessonCourse').value;
+      const hours = parseFloat(document.getElementById('lessonHours').value);
+
+      const student = formalStudents.find(s => s.id === studentId);
+      if (!student) return;
+
+      const pkg = student.coursePackages.find(p => p.type === course);
+      if (!pkg || pkg.remainingHours < hours) {
+        alert('剩余课时不足！');
+        return;
+      }
+
+      const newLesson = {
+        date: document.getElementById('lessonDate').value,
+        course: course,
+        teacher: document.getElementById('lessonTeacher').value,
+        content: document.getElementById('lessonContent').value,
+        progress: document.getElementById('lessonProgress').value,
+        hours: hours
+      };
+
+      student.lessons.unshift(newLesson);
+      pkg.usedHours += hours;
+      pkg.remainingHours -= hours;
+
+      closeAddLessonModal();
+      showStudentDetail(studentId);
+      renderFormalStudents();
+      alert('上课记录已添加！');
+    }
+
+    // 续费功能
+    function renewCourse(studentId, courseType) {
+      const student = formalStudents.find(s => s.id === studentId);
+      const pkg = student?.coursePackages.find(p => p.type === courseType);
+      
+      if (pkg) {
+        const addHours = prompt('请输入续费课时数:', '20');
+        if (addHours && parseInt(addHours) > 0) {
+          const hours = parseInt(addHours);
+          const amount = hours * 100; // 假设每课时100元
+          pkg.totalHours += hours;
+          pkg.remainingHours += hours;
+          pkg.amount += amount;
+          showStudentDetail(studentId);
+          renderFormalStudents();
+          alert(`续费成功！新增${hours}课时，金额${amount}元`);
+        }
+      }
+    }
+
+    // 编辑学员信息
+    function editStudentInfo(studentId) {
+      const student = formalStudents.find(s => s.id === studentId);
+      if (!student) return;
+
+      const newName = prompt('请输入姓名:', student.name);
+      if (newName) {
+        student.name = newName;
+        showStudentDetail(studentId);
+        renderFormalStudents();
+      }
+    }
+
+    // 登录相关功能
+    // 模拟用户数据库（实际项目应连接后端API）
+    let userDatabase = [
+      { phone: '13811112222', password: 'Admin@123', role: 'admin', name: '管理员' },
+      { phone: '13911112222', password: 'Teacher@123', role: 'teacher', name: '李老师' }
+    ];
+
+    // 模拟验证码存储
+    let smsCodes = {};
+    const INVITE_CODE = 'MUSIC2024'; // 管理员注册邀请码
+
+    // 用户状态已在前面定义
+
+    // 页面加载时检查登录状态
+    document.addEventListener('DOMContentLoaded', function() {
+      // 尝试从 localStorage 读取登录状态
+      const savedUser = localStorage.getItem('music_login_user');
+      
+      if (savedUser) {
+        // 如果有保存的登录状态，自动登录
+        try {
+          const user = JSON.parse(savedUser);
+          enterSystem(user);
+          return;
+        } catch (e) {
+          // 解析失败，清除错误数据
+          localStorage.removeItem('music_login_user');
+        }
+      }
+      
+      // 没有登录状态，显示登录页面
+      document.getElementById('loginPage').style.display = 'flex';
+      document.getElementById('homePage').style.display = 'none';
+    });
+
+    // 登录成功后进入系统
+    function enterSystem(user) {
+      currentUser = user;
+      currentRole = user.role;
+      
+      // 保存登录状态到 localStorage
+      localStorage.setItem('music_login_user', JSON.stringify(user));
+      
+      document.getElementById('loginPage').style.display = 'none';
+      document.getElementById('homePage').style.display = 'flex';
+      document.getElementById('userName').textContent = user.name;
+      document.getElementById('userRole').textContent = user.role === 'admin' ? '管理员' : '教师';
+      
+      // 初始化加载各模块数据
+      renderStudents();
+      renderFormalStudents();
+      renderTeacherView();
+      
+      // 启动自动退出定时器
+      resetIdleTimer();
+    }
+
+    // 切换登录tab
+    function switchLoginTab(tab) {
+      // 隐藏所有表单
+      document.getElementById('passwordLoginForm').style.display = 'none';
+      document.getElementById('smsLoginForm').style.display = 'none';
+      document.getElementById('registerForm').style.display = 'none';
+      document.getElementById('forgotForm').style.display = 'none';
+
+      // 隐藏所有错误提示
+      document.querySelectorAll('.login-error').forEach(e => e.style.display = 'none');
+
+      // 更新tab高亮
+      document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+
+      // 显示对应表单
+      if (tab === 'password') {
+        document.getElementById('passwordLoginForm').style.display = 'flex';
+        document.querySelector('[data-tab="password"]').classList.add('active');
+      } else if (tab === 'sms') {
+        document.getElementById('smsLoginForm').style.display = 'flex';
+        document.querySelector('[data-tab="sms"]').classList.add('active');
+      } else if (tab === 'register') {
+        document.getElementById('registerForm').style.display = 'flex';
+        document.querySelector('[data-tab="register"]').classList.add('active');
+      } else if (tab === 'forgot') {
+        document.getElementById('forgotForm').style.display = 'flex';
+        // 找回密码不切换tab高亮
+      }
+    }
+
+    // 密码登录
+    function handleLogin(event) {
+      event.preventDefault();
+
+      const phone = document.getElementById('loginPhone').value;
+      const password = document.getElementById('loginPassword').value;
+      const role = document.getElementById('loginRoleSelect').value;
+      const errorDiv = document.getElementById('loginError');
+
+      // 验证手机号格式
+      if (!/^1[3-9]\d{9}$/.test(phone)) {
+        errorDiv.textContent = '请输入正确的手机号';
+        errorDiv.style.display = 'block';
+        return;
+      }
+
+      const user = userDatabase.find(u => u.phone === phone && u.password === password && u.role === role);
+
+      if (user) {
+        errorDiv.style.display = 'none';
+        enterSystem(user);
+      } else {
+        errorDiv.textContent = '手机号、密码或身份验证失败';
+        errorDiv.style.display = 'block';
+      }
+    }
+
+    // 验证码登录
+    function handleSmsLogin(event) {
+      event.preventDefault();
+
+      const phone = document.getElementById('smsLoginPhone').value;
+      const code = document.getElementById('smsLoginCode').value;
+      const role = document.getElementById('smsLoginRole').value;
+      const errorDiv = document.getElementById('smsLoginError');
+
+      // 验证手机号格式
+      if (!/^1[3-9]\d{9}$/.test(phone)) {
+        errorDiv.textContent = '请输入正确的手机号';
+        errorDiv.style.display = 'block';
+        return;
+      }
+
+      // 验证验证码（模拟：任何6位数字或"111111"）
+      if (!smsCodes[phone] || smsCodes[phone].code !== code) {
+        errorDiv.textContent = '验证码错误或已过期';
+        errorDiv.style.display = 'block';
+        return;
+      }
+
+      // 验证码有效期检查
+      if (Date.now() > smsCodes[phone].expire) {
+        errorDiv.textContent = '验证码已过期，请重新获取';
+        errorDiv.style.display = 'block';
+        return;
+      }
+
+      // 查找用户（验证码登录时通过手机号查找对应身份的用户）
+      const user = userDatabase.find(u => u.phone === phone && u.role === role);
+      if (!user) {
+        errorDiv.textContent = '该手机号未注册或身份不匹配';
+        errorDiv.style.display = 'block';
+        return;
+      }
+
+      errorDiv.style.display = 'none';
+      enterSystem(user);
+    }
+
+    // 注册
+    function handleRegister(event) {
+      event.preventDefault();
+
+      const phone = document.getElementById('regPhone').value;
+      const password = document.getElementById('regPassword').value;
+      const confirmPassword = document.getElementById('regConfirmPassword').value;
+      const role = document.getElementById('regRole').value;
+      const inviteCode = document.getElementById('inviteCode').value;
+      const code = document.getElementById('regSmsCode').value;
+      const agreeTerms = document.getElementById('agreeTerms').checked;
+      const errorDiv = document.getElementById('registerError');
+
+      // 验证手机号
+      if (!/^1[3-9]\d{9}$/.test(phone)) {
+        errorDiv.textContent = '请输入正确的手机号';
+        errorDiv.style.display = 'block';
+        return;
+      }
+
+      // 验证密码强度
+      if (!validatePasswordStrength(password)) {
+        errorDiv.textContent = '密码必须包含8-15位数字、大小写字母和特殊字符';
+        errorDiv.style.display = 'block';
+        return;
+      }
+
+      // 验证确认密码
+      if (password !== confirmPassword) {
+        errorDiv.textContent = '两次输入的密码不一致';
+        errorDiv.style.display = 'block';
+        return;
+      }
+
+      // 验证邀请码（管理员需要）
+      if (role === 'admin' && inviteCode !== INVITE_CODE) {
+        errorDiv.textContent = '管理员邀请码错误';
+        errorDiv.style.display = 'block';
+        return;
+      }
+
+      // 验证验证码
+      if (!smsCodes[phone] || smsCodes[phone].code !== code) {
+        errorDiv.textContent = '验证码错误或已过期';
+        errorDiv.style.display = 'block';
+        return;
+      }
+
+      // 验证有效期
+      if (Date.now() > smsCodes[phone].expire) {
+        errorDiv.textContent = '验证码已过期，请重新获取';
+        errorDiv.style.display = 'block';
+        return;
+      }
+
+      // 验证用户协议
+      if (!agreeTerms) {
+        errorDiv.textContent = '请阅读并同意用户协议和隐私政策';
+        errorDiv.style.display = 'block';
+        return;
+      }
+
+      // 检查是否已注册
+      if (userDatabase.find(u => u.phone === phone)) {
+        errorDiv.textContent = '该手机号已注册，请直接登录';
+        errorDiv.style.display = 'block';
+        return;
+      }
+
+      // 添加新用户
+      const newUser = {
+        phone: phone,
+        password: password,
+        role: role,
+        name: role === 'admin' ? '管理员' : '教师' + (userDatabase.filter(u => u.role === 'teacher').length + 1)
+      };
+      userDatabase.push(newUser);
+
+      alert('注册成功！请使用密码登录。');
+      switchLoginTab('password');
+      document.getElementById('loginPhone').value = phone;
+    }
+
+    // 找回密码
+    function handleForgotPassword(event) {
+      event.preventDefault();
+
+      const phone = document.getElementById('forgotPhone').value;
+      const code = document.getElementById('forgotCode').value;
+      const newPassword = document.getElementById('forgotPassword').value;
+      const confirmPassword = document.getElementById('forgotConfirmPassword').value;
+      const errorDiv = document.getElementById('forgotError');
+
+      // 验证手机号
+      if (!/^1[3-9]\d{9}$/.test(phone)) {
+        errorDiv.textContent = '请输入正确的手机号';
+        errorDiv.style.display = 'block';
+        return;
+      }
+
+      // 验证验证码
+      if (!smsCodes[phone] || smsCodes[phone].code !== code) {
+        errorDiv.textContent = '验证码错误或已过期';
+        errorDiv.style.display = 'block';
+        return;
+      }
+
+      // 验证有效期
+      if (Date.now() > smsCodes[phone].expire) {
+        errorDiv.textContent = '验证码已过期，请重新获取';
+        errorDiv.style.display = 'block';
+        return;
+      }
+
+      // 验证密码强度
+      if (!validatePasswordStrength(newPassword)) {
+        errorDiv.textContent = '密码必须包含8-15位数字、大小写字母和特殊字符';
+        errorDiv.style.display = 'block';
+        return;
+      }
+
+      // 验证确认密码
+      if (newPassword !== confirmPassword) {
+        errorDiv.textContent = '两次输入的密码不一致';
+        errorDiv.style.display = 'block';
+        return;
+      }
+
+      // 更新密码
+      const user = userDatabase.find(u => u.phone === phone);
+      if (user) {
+        user.password = newPassword;
+        alert('密码重置成功！请使用新密码登录。');
+        switchLoginTab('password');
+        document.getElementById('loginPhone').value = phone;
+      } else {
+        errorDiv.textContent = '该手机号未注册';
+        errorDiv.style.display = 'block';
+      }
+    }
+
+    // 发送登录验证码
+    function sendLoginSmsCode() {
+      const phone = document.getElementById('smsLoginPhone').value;
+      sendSmsCode(phone, 'smsLoginBtn');
+    }
+
+    // 发送注册验证码
+    function sendRegSmsCode() {
+      const phone = document.getElementById('regPhone').value;
+      if (!/^1[3-9]\d{9}$/.test(phone)) {
+        document.getElementById('regPhoneError').textContent = '请输入正确的手机号';
+        document.getElementById('regPhoneError').classList.add('show');
+        return;
+      }
+      document.getElementById('regPhoneError').classList.remove('show');
+      sendSmsCode(phone, 'regSmsBtn');
+    }
+
+    // 发送找回密码验证码
+    function sendForgotSmsCode() {
+      const phone = document.getElementById('forgotPhone').value;
+      if (!/^1[3-9]\d{9}$/.test(phone)) {
+        alert('请输入正确的手机号');
+        return;
+      }
+      if (!userDatabase.find(u => u.phone === phone)) {
+        alert('该手机号未注册');
+        return;
+      }
+      sendSmsCode(phone, 'forgotSmsBtn');
+    }
+
+    // 发送验证码通用函数
+    function sendSmsCode(phone, btnId) {
+      const btn = document.getElementById(btnId);
+      if (btn.disabled) return;
+
+      // 模拟发送验证码（实际项目应调用后端API）
+      const code = '111111'; // 模拟验证码，实际应该是随机6位数字
+      smsCodes[phone] = {
+        code: code,
+        expire: Date.now() + 5 * 60 * 1000 // 5分钟有效期
+      };
+
+      alert(`验证码已发送：${code}\n（演示环境下验证码为111111）`);
+
+      // 倒计时
+      let countdown = 60;
+      btn.disabled = true;
+      btn.textContent = `${countdown}秒后重试`;
+
+      const timer = setInterval(() => {
+        countdown--;
+        if (countdown <= 0) {
+          clearInterval(timer);
+          btn.disabled = false;
+          btn.textContent = '获取验证码';
+        } else {
+          btn.textContent = `${countdown}秒后重试`;
+        }
+      }, 1000);
+    }
+
+    // 验证手机号格式
+    function validatePhone(inputId) {
+      const input = document.getElementById(inputId);
+      const error = document.getElementById(inputId + 'Error');
+
+      if (input.value && !/^1[3-9]\d{9}$/.test(input.value)) {
+        error.textContent = '请输入正确的11位手机号';
+        error.classList.add('show');
+      } else {
+        error.classList.remove('show');
+      }
+    }
+
+    // 验证密码强度
+    function validatePassword() {
+      const password = document.getElementById('regPassword').value;
+      const fill = document.getElementById('strengthFill');
+      const text = document.getElementById('strengthText');
+      const error = document.getElementById('regPasswordError');
+
+      fill.className = 'strength-fill';
+
+      if (!password) {
+        text.textContent = '请输入密码';
+        text.className = 'strength-text';
+        error.classList.remove('show');
+        return;
+      }
+
+      if (validatePasswordStrength(password)) {
+        fill.classList.add('strong');
+        text.textContent = '密码强度：强';
+        text.className = 'strength-text strong';
+        error.classList.remove('show');
+      } else if (password.length >= 8) {
+        fill.classList.add('medium');
+        text.textContent = '密码强度：中等（需包含数字、大小写字母、特殊字符）';
+        text.className = 'strength-text medium';
+        error.classList.remove('show');
+      } else {
+        fill.classList.add('weak');
+        text.textContent = '密码强度：弱';
+        text.className = 'strength-text weak';
+        error.textContent = '密码必须包含8-15位数字、大小写字母和特殊字符';
+        error.classList.add('show');
+      }
+    }
+
+    // 格式化手机号（隐私保护）
+    // isOwnPhone: 自己的号码应完整显示
+    function formatPhone(phone, isOwnPhone = false) {
+      // 移除非数字字符
+      const cleanPhone = phone.replace(/\D/g, '');
+      if (cleanPhone.length !== 11) {
+        return phone; // 不是有效手机号，返回原值
+      }
+      // 如果是自己的号码，始终显示完整格式
+      if (isOwnPhone) {
+        return cleanPhone.substring(0, 3) + '-' + cleanPhone.substring(3, 7) + '-' + cleanPhone.substring(7);
+      }
+      // 如果是教师角色，则隐藏中间四位
+      if (currentRole === 'teacher') {
+        return cleanPhone.substring(0, 3) + '****' + cleanPhone.substring(7);
+      }
+      // 管理员可见完整号码，格式化为 138-1234-5678
+      return cleanPhone.substring(0, 3) + '-' + cleanPhone.substring(3, 7) + '-' + cleanPhone.substring(7);
+    }
+
+    // 验证密码强度（通用）
+    function validatePasswordStrength(password) {
+      // 8-15位，必须包含数字、大小写字母、特殊字符
+      const hasNumber = /\d/.test(password);
+      const hasLower = /[a-z]/.test(password);
+      const hasUpper = /[A-Z]/.test(password);
+      const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+      return password.length >= 8 && password.length <= 15 && hasNumber && hasLower && hasUpper && hasSpecial;
+    }
+
+    // 验证确认密码
+    function validateConfirmPassword() {
+      const password = document.getElementById('regPassword').value;
+      const confirm = document.getElementById('regConfirmPassword').value;
+      const error = document.getElementById('regConfirmError');
+
+      if (confirm && password !== confirm) {
+        error.textContent = '两次输入的密码不一致';
+        error.classList.add('show');
+      } else {
+        error.classList.remove('show');
+      }
+    }
+
+    // 处理角色选择（显示/隐藏邀请码）
+    function handleRoleSelect() {
+      const role = document.getElementById('regRole').value;
+      const inviteCodeGroup = document.getElementById('inviteCodeGroup');
+
+      if (role === 'admin') {
+        inviteCodeGroup.style.display = 'block';
+      } else {
+        inviteCodeGroup.style.display = 'none';
+      }
+    }
+
+    // 快速登录（演示用）
+    function quickLogin(role) {
+      console.log('quickLogin called with role:', role);
+      console.log('userDatabase:', userDatabase);
+      
+      let user;
+      if (role === 'admin') {
+        user = userDatabase.find(u => u.role === 'admin');
+      } else {
+        user = userDatabase.find(u => u.role === 'teacher');
+      }
+
+      console.log('found user:', user);
+      
+      if (user) {
+        currentRole = role;
+        currentUser = user;
+        console.log('currentUser set:', currentUser);
+        
+        try {
+          resetIdleTimer();
+        } catch(e) {
+          console.log('resetIdleTimer error:', e);
+        }
+        
+        showHomePage();
+      } else {
+        alert('未找到用户，请检查用户数据库');
+      }
+    }
+
+    // 渲染首页
+    function renderHomePage() {
+      // 更新用户信息
+      if (currentUser) {
+        document.getElementById('userName').textContent = currentUser.name;
+        document.getElementById('userRole').textContent = currentUser.role === 'admin' ? '管理员' : '教师';
+      }
+
+      // 根据角色控制薪资模块显示
+      const salaryModule = document.getElementById('salaryModule');
+      if (currentRole === 'admin') {
+        salaryModule.style.display = 'block';
+      } else {
+        salaryModule.style.display = 'none';
+      }
+    }
+
+    // 移动端导航处理
+    function handleMobileNav(page) {
+      // 更新导航高亮
+      document.querySelectorAll('.mobile-nav-item').forEach(item => {
+        item.classList.remove('active');
+      });
+
+      const navMap = {
+        'home': 'navHome',
+        'trial': 'navTrial',
+        'student': 'navStudent',
+        'settings': 'navSettings'
+      };
+
+      const navItem = document.getElementById(navMap[page]);
+      if (navItem) {
+        navItem.classList.add('active');
+      }
+
+      // 根据角色控制薪资模块
+      if (page === 'salary' && currentRole === 'teacher') {
+        alert('教师角色无法访问薪资管理模块');
+        return;
+      }
+
+      // 显示对应页面
+      showPage(page);
+    }
+
+    // 更新页面导航（包含薪资页面）
+    function showPage(page) {
+      document.querySelectorAll('.home-page, .manage-page, .detail-page, .teacher-detail-page').forEach(p => {
+        p.style.display = 'none';
+      });
+
+      // 更新移动端导航高亮
+      document.querySelectorAll('.mobile-nav-item').forEach(item => {
+        item.classList.remove('active');
+      });
+
+      const navMap = {
+        'home': 'navHome',
+        'trial': 'navTrial',
+        'student': 'navStudent',
+        'settings': 'navSettings'
+      };
+
+      if (navMap[page]) {
+        const navItem = document.getElementById(navMap[page]);
+        if (navItem) {
+          navItem.classList.add('active');
+        }
+      }
+
+      if (page === 'home') {
+        document.getElementById('homePage').style.display = 'flex';
+        renderHomePage();
+      } else if (page === 'trial') {
+        document.getElementById('trialPage').style.display = 'block';
+        renderStudents();
+      } else if (page === 'student') {
+        document.getElementById('studentPage').style.display = 'block';
+        renderFormalStudents();
+      } else if (page === 'studentDetail') {
+        document.getElementById('studentDetailPage').style.display = 'block';
+      } else if (page === 'salary') {
+        document.getElementById('salaryPage').style.display = 'block';
+        renderTeacherView();
+      } else if (page === 'settings') {
+        document.getElementById('settingsPage').style.display = 'block';
+        renderSettings();
+      }
+    }
+
+    // 切换角色（演示用）
+    function switchRole(role) {
+      currentRole = role;
+      document.querySelectorAll('.role-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.includes(role === 'admin' ? '管理员' : '教师'));
+      });
+      renderTeacherView();
+    }
+
+    // 渲染教师视图
+    function renderTeacherView() {
+      const adminView = document.getElementById('adminTeacherView');
+      const teacherView = document.getElementById('teacherView');
+
+      if (currentRole === 'admin') {
+        adminView.style.display = 'block';
+        teacherView.style.display = 'none';
+        renderAdminTeacherList();
+      } else {
+        adminView.style.display = 'none';
+        teacherView.style.display = 'block';
+        renderMyStats();
+      }
+    }
+
+    // 渲染管理员视图 - 教师列表
+    function renderAdminTeacherList() {
+      console.log('renderAdminTeacherList called');
+      console.log('teachers:', teachers);
+      
+      const list = document.getElementById('adminTeacherList');
+      const emptyState = document.getElementById('adminEmptyState');
+
+      if (teachers.length === 0) {
+        list.innerHTML = '';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+      list.innerHTML = '';
+
+      teachers.forEach(teacher => {
+        const totalHours = Object.values(teacher.thisMonthHours).reduce((a, b) => a + b, 0);
+        const phone = teacher.phone.replace(/\D/g, '');
+        const maskedPhone = phone.length === 11 ? phone.slice(0, 3) + '****' + phone.slice(7) : teacher.phone;
+
+        const card = document.createElement('div');
+        card.className = 'teacher-card';
+        
+        card.innerHTML = `
+          <div class="teacher-header">
+            <div>
+              <div class="teacher-name">👨‍🏫 ${teacher.name}</div>
+              <div class="teacher-phone">📱 ${maskedPhone}</div>
+            </div>
+            <span class="salary-status ${teacher.salaryStatus === 'paid' ? 'salary-paid' : 'salary-unpaid'}">
+              💰 ${teacher.salaryStatus === 'paid' ? '已结算' : '未结算'}
+            </span>
+          </div>
+
+          <div class="teacher-info-row">
+            <div>🎹 任教课程：${teacher.courses.join('、')}</div>
+            <div>📅 入职日期：${teacher.joinDate}</div>
+          </div>
+
+          <div class="teacher-stat">
+            <span class="teacher-stat-label">📊 本月课时</span>
+            <span class="teacher-stat-value">${totalHours} 课时</span>
+          </div>
+
+          <div class="teacher-btns" style="margin-top: 1rem;">
+            <button class="teacher-btn teacher-btn-secondary" onclick="showTeacherDetail(${teacher.id})">📋 查看详情</button>
+            <button class="teacher-btn teacher-btn-primary" onclick="openSalaryModal(${teacher.id})">💰 薪资结算</button>
+          </div>
+        `;
+        
+        list.appendChild(card);
+      });
+    }
+
+    // 渲染教师视角 - 我的课时统计
+    function renderMyStats() {
+      // 假设当前登录的是李老师（id=1）
+      const myTeacher = teachers.find(t => t.id === 1);
+      if (!myTeacher) return;
+
+      const totalHours = Object.values(myTeacher.thisMonthHours).reduce((a, b) => a + b, 0);
+
+      const thisMonth = new Date().toLocaleDateString('zh-CN', { year: 'numeric', month: 'long' });
+
+      let myStatsHtml = `
+        <div class="my-stats-card">
+          <div class="my-stats-title">👨‍🏫 ${myTeacher.name}</div>
+          <div style="margin-bottom: 1.5rem;">
+            <div style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem;">📅 本月课时统计（${thisMonth}）</div>
+      `;
+
+      for (const [course, hours] of Object.entries(myTeacher.thisMonthHours)) {
+        const courseIcon = course === '钢琴' ? '🎹' : course === '声乐' ? '🎤' : '🎸';
+        myStatsHtml += `
+          <div class="course-stat">
+            <span>${courseIcon} ${course}</span>
+            <span>${hours} 课时</span>
+          </div>
+        `;
+      }
+
+      myStatsHtml += `
+          <div class="course-stat course-stat-total">
+            <span>📊 总计</span>
+            <span>${totalHours} 课时</span>
+          </div>
+        </div>
+        <button class="teacher-btn teacher-btn-secondary" style="margin-bottom: 1rem;" onclick="showTeacherDetail(${myTeacher.id})">📋 查看课时明细</button>
+      `;
+
+      myStatsHtml += `
+        <div class="my-stats-card">
+          <div class="my-stats-title">📊 历史课时</div>
+      `;
+
+      myTeacher.historyHours.forEach(item => {
+        myStatsHtml += `
+          <div class="history-item">
+            <span>${item.month}</span>
+            <span>${item.hours} 课时</span>
+          </div>
+        `;
+      });
+
+      myStatsHtml += '</div>';
+
+      document.getElementById('myStats').innerHTML = myStatsHtml;
+    }
+
+    // 显示教师详情
+    function showTeacherDetail(teacherId) {
+      const teacher = teachers.find(t => t.id === teacherId);
+      if (!teacher) return;
+
+      currentTeacherId = teacherId;
+
+      // 页面标题
+      document.getElementById('teacherDetailTitle').textContent = `${teacher.name}的详细信息`;
+
+      // 显示薪资记录按钮（仅管理员可见）
+      document.getElementById('addSalaryBtn').style.display = currentRole === 'admin' ? 'block' : 'none';
+
+      // 基本信息卡片
+      document.getElementById('teacherBasicInfo').innerHTML = `
+        <div class="detail-card-header">
+          <h3 class="detail-card-title">👨‍🏫 基本信息</h3>
+          <button class="edit-btn" onclick="editTeacherInfo(${teacher.id})">✏️ 编辑</button>
+        </div>
+        <div class="info-row">
+          <div><span class="info-label">姓名：</span>${teacher.name}</div>
+          <div><span class="info-label">联系方式：</span>📱 ${formatPhone(teacher.phone)}</div>
+          <div><span class="info-label">任教课程：</span>🎹 ${teacher.courses.join('、')}</div>
+          <div><span class="info-label">入职日期：</span>📅 ${teacher.joinDate}</div>
+        </div>
+      `;
+
+      // 本月课时明细
+      const totalHours = Object.values(teacher.thisMonthHours).reduce((a, b) => a + b, 0);
+      const thisMonth = new Date().toLocaleDateString('zh-CN', { year: 'numeric', month: 'long' });
+
+      let monthStatsHtml = `
+        <div class="detail-card-header">
+          <h3 class="detail-card-title">📊 本月课时明细（${thisMonth}）</h3>
+        </div>
+      `;
+
+      for (const [course, hours] of Object.entries(teacher.thisMonthHours)) {
+        const courseIcon = course === '钢琴' ? '🎹' : course === '声乐' ? '🎤' : '🎸';
+        monthStatsHtml += `
+          <div class="course-stat">
+            <span>${courseIcon} ${course}</span>
+            <span>${hours} 课时</span>
+          </div>
+        `;
+      }
+
+      monthStatsHtml += `
+        <div class="course-stat course-stat-total">
+          <span>📊 总计</span>
+          <span>${totalHours} 课时</span>
+        </div>
+      `;
+
+      document.getElementById('teacherMonthStats').innerHTML = monthStatsHtml;
+
+      // 上课记录
+      const lessonRecordsHtml = teacher.lessonRecords.length > 0 ? teacher.lessonRecords.map(record => {
+        const studentIcon = record.student.includes('小雨') || record.student.includes('子怡') ? '👧' : '👦';
+        const courseIcon = record.course === '钢琴' ? '🎹' : record.course === '声乐' ? '🎤' : '🎸';
+        return `
+          <div class="lesson-record">
+            <div class="lesson-date">📅 ${record.date} ${studentIcon} ${record.student}</div>
+            <div class="lesson-meta">
+              <span>${courseIcon} ${record.course}</span>
+              <span>⏱️ ${record.hours} 课时</span>
+            </div>
+            <div class="lesson-content">
+              <div>📖 ${record.content}</div>
+            </div>
+          </div>
+        `;
+      }).join('') : '<div style="text-align: center; padding: 2rem; color: var(--text-secondary);">暂无上课记录</div>';
+
+      document.getElementById('teacherLessonRecords').innerHTML = `
+        <div class="detail-card-header">
+          <h3 class="detail-card-title">📚 上课记录</h3>
+        </div>
+        ${lessonRecordsHtml}
+      `;
+
+      // 薪资记录（仅管理员可见）
+      const salaryRecordsHtml = currentRole === 'admin' ? (
+        teacher.salaryRecords.length > 0 ? teacher.salaryRecords.map(record => `
+          <div class="salary-record-item">
+            <div class="salary-month">
+              ${record.status === 'paid' ? '✅' : '⏳'} ${record.month}
+            </div>
+            <div class="salary-detail">
+              <div>📊 课时：${record.hours} 课时</div>
+              <div class="salary-amount">💵 应发金额：${record.amount}元</div>
+              <div>📅 发放日期：${record.date}</div>
+              <div>${record.status === 'paid' ? '✅ 已结算' : '⏳ 待结算'}</div>
+            </div>
+          </div>
+        `).join('') : '<div style="text-align: center; padding: 2rem; color: var(--text-secondary);">暂无薪资记录</div>'
+      ) : '<div style="text-align: center; padding: 2rem; color: var(--text-secondary);">您没有权限查看薪资记录</div>';
+
+      document.getElementById('teacherSalaryRecords').innerHTML = `
+        <div class="detail-card-header">
+          <h3 class="detail-card-title">💰 薪资记录</h3>
+          ${currentRole === 'admin' ? '<button class="renew-btn" onclick="openSalaryRecordModal()">+ 添加记录</button>' : ''}
+        </div>
+        ${salaryRecordsHtml}
+      `;
+
+      // 显示详情页
+      document.querySelectorAll('.home-page, .manage-page, .detail-page, .teacher-detail-page').forEach(p => {
+        p.style.display = 'none';
+      });
+      document.getElementById('teacherDetailPage').style.display = 'block';
+    }
+
+    // 编辑教师信息
+    function editTeacherInfo(teacherId) {
+      const teacher = teachers.find(t => t.id === teacherId);
+      if (!teacher) return;
+
+      const newName = prompt('请输入姓名:', teacher.name);
+      if (newName) {
+        teacher.name = newName;
+        showTeacherDetail(teacherId);
+        renderTeacherView();
+      }
+    }
+
+    // 打开薪资记录模态框
+    function openSalaryRecordModal() {
+      const teacher = teachers.find(t => t.id === currentTeacherId);
+      if (!teacher) return;
+
+      const month = prompt('请输入结算月份（如：2025年5月）:', new Date().toLocaleDateString('zh-CN', { year: 'numeric', month: 'long' }));
+      if (!month) return;
+
+      const hours = prompt('请输入课时数:', Object.values(teacher.thisMonthHours).reduce((a, b) => a + b, 0).toString());
+      if (!hours) return;
+
+      const amount = prompt('请输入应发金额:', (parseInt(hours) * 200).toString());
+      if (!amount) return;
+
+      const date = prompt('请输入发放日期（格式：YYYY-MM-DD）:', new Date().toISOString().split('T')[0]);
+      if (!date) return;
+
+      const newRecord = {
+        month: month,
+        hours: parseInt(hours),
+        amount: parseInt(amount),
+        date: date,
+        status: 'paid'
+      };
+
+      teacher.salaryRecords.unshift(newRecord);
+      teacher.salaryStatus = 'paid';
+
+      showTeacherDetail(currentTeacherId);
+      renderTeacherView();
+      alert('薪资记录添加成功！');
+    }
+
+    // 打开薪资结算模态框
+    function openSalaryModal(teacherId) {
+      const teacher = teachers.find(t => t.id === teacherId);
+      if (!teacher) return;
+
+      currentTeacherId = teacherId;
+
+      document.getElementById('salaryModalTitle').textContent = `薪资结算 - ${teacher.name}`;
+      document.getElementById('salaryTeacherId').value = teacherId;
+
+      // 自动统计本月课时
+      const totalHours = Object.values(teacher.thisMonthHours).reduce((a, b) => a + b, 0);
+      document.getElementById('salaryHoursDisplay').textContent = `${totalHours} 课时（自动统计）`;
+
+      // 默认应发金额 = 课时数 × 200
+      document.getElementById('salaryAmount').value = totalHours * 200;
+
+      // 默认发放日期为今天
+      document.getElementById('salaryDate').value = new Date().toISOString().split('T')[0];
+
+      // 清空其他字段
+      document.getElementById('salaryMonth').value = '';
+      document.getElementById('salaryRemark').value = '';
+      document.getElementById('statusPaid').checked = true;
+
+      document.getElementById('salaryModal').classList.add('active');
+    }
+
+    // 关闭薪资结算模态框
+    function closeSalaryModal() {
+      document.getElementById('salaryModal').classList.remove('active');
+    }
+
+    function closeSalaryModalOnOverlay(event) {
+      if (event.target === event.currentTarget) {
+        closeSalaryModal();
+      }
+    }
+
+    // 薪资结算提交
+    function handleSalarySubmit(event) {
+      event.preventDefault();
+
+      const teacherId = parseInt(document.getElementById('salaryTeacherId').value);
+      const teacher = teachers.find(t => t.id === teacherId);
+      if (!teacher) return;
+
+      const totalHours = Object.values(teacher.thisMonthHours).reduce((a, b) => a + b, 0);
+
+      const newRecord = {
+        month: document.getElementById('salaryMonth').value,
+        hours: totalHours,
+        amount: parseInt(document.getElementById('salaryAmount').value),
+        date: document.getElementById('salaryDate').value,
+        status: document.querySelector('input[name="salaryStatus"]:checked').value,
+        remark: document.getElementById('salaryRemark').value
+      };
+
+      // 检查是否已存在该月份的记录
+      const existingIndex = teacher.salaryRecords.findIndex(r => r.month === newRecord.month);
+      if (existingIndex >= 0) {
+        teacher.salaryRecords[existingIndex] = newRecord;
+      } else {
+        teacher.salaryRecords.unshift(newRecord);
+      }
+
+      teacher.salaryStatus = newRecord.status;
+
+      closeSalaryModal();
+      showTeacherDetail(teacherId);
+      renderTeacherView();
+      alert('薪资结算保存成功！');
+    }
+
+    // 打开薪资记录模态框（从详情页的+按钮）
+    function openSalaryRecordModal() {
+      if (currentTeacherId) {
+        openSalaryModal(currentTeacherId);
+      }
+    }
+
+    // 打开新增教师模态框
+    function openAddTeacherModal() {
+      document.getElementById('addTeacherForm').reset();
+      document.getElementById('teacherJoinDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('addTeacherModal').classList.add('active');
+    }
+
+    // 关闭新增教师模态框
+    function closeAddTeacherModal() {
+      document.getElementById('addTeacherModal').classList.remove('active');
+    }
+
+    function closeAddTeacherModalOnOverlay(event) {
+      if (event.target === event.currentTarget) {
+        closeAddTeacherModal();
+      }
+    }
+
+    // 新增教师提交
+    function handleAddTeacherSubmit(event) {
+      event.preventDefault();
+
+      const course1 = document.getElementById('teacherCourse1').value;
+      const course2 = document.getElementById('teacherCourse2').value;
+      const courses = [course1];
+      if (course2 && course2 !== course1) {
+        courses.push(course2);
+      }
+
+      const thisMonthHours = {};
+      courses.forEach(c => thisMonthHours[c] = 0);
+
+      const newTeacher = {
+        id: Date.now(),
+        name: document.getElementById('teacherName').value,
+        phone: document.getElementById('teacherPhone').value,
+        courses: courses,
+        joinDate: document.getElementById('teacherJoinDate').value,
+        thisMonthHours: thisMonthHours,
+        historyHours: [],
+        salaryStatus: 'unpaid',
+        salaryRecords: []
+      };
+
+      teachers.unshift(newTeacher);
+      closeAddTeacherModal();
+      renderTeacherView();
+      alert('新增教师成功！');
+    }
+
+    // 登出
+    // 自动退出登录（闲置15分钟）
+    const IDLE_TIMEOUT = 15 * 60 * 1000; // 15分钟
+    let idleTimer = null;
+    let lastActivity = Date.now();
+
+    function resetIdleTimer() {
+      lastActivity = Date.now();
+      if (idleTimer) {
+        clearTimeout(idleTimer);
+      }
+      if (currentUser) { // 仅在已登录状态下启动
+        idleTimer = setTimeout(checkIdle, IDLE_TIMEOUT);
+      }
+    }
+
+    function checkIdle() {
+      if (Date.now() - lastActivity >= IDLE_TIMEOUT) {
+        alert('您已闲置超过15分钟，为保护信息安全，已自动退出登录。');
+        doLogout();
+      }
+    }
+
+    // 监听用户活动
+    document.addEventListener('mousemove', resetIdleTimer);
+    document.addEventListener('keypress', resetIdleTimer);
+    document.addEventListener('click', resetIdleTimer);
+    document.addEventListener('scroll', resetIdleTimer);
+
+    // 渲染设置页面
+    function renderSettings() {
+      if (!currentUser) return;
+
+      // 更新用户信息显示
+      document.getElementById('profileName').textContent = currentUser.name;
+      document.getElementById('profileRole').textContent = currentUser.role === 'admin' ? '管理员' : '教师';
+      document.getElementById('settingName').textContent = currentUser.name;
+      document.getElementById('settingGender').textContent = currentUser.gender || '未设置';
+      document.getElementById('settingPhone').textContent = formatPhone(currentUser.phone, true); // 显示完整格式
+      document.getElementById('settingRole').textContent = currentUser.role === 'admin' ? '管理员' : '教师';
+
+      // 更新头像
+      if (currentUser.avatar) {
+        document.getElementById('avatarImg').src = currentUser.avatar;
+      }
+
+      // 重置密码表单
+      document.getElementById('currentPassword').value = '';
+      document.getElementById('newPassword').value = '';
+      document.getElementById('confirmNewPassword').value = '';
+      document.getElementById('settingsStrengthFill').className = 'strength-fill';
+      document.getElementById('settingsStrengthText').textContent = '请输入新密码';
+      document.getElementById('settingsStrengthText').className = 'strength-text';
+    }
+
+    // 修改头像
+    function changeAvatar() {
+      document.getElementById('avatarInput').click();
+    }
+
+    function handleAvatarChange(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        alert('请选择图片文件！');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const avatarData = e.target.result;
+        currentUser.avatar = avatarData;
+        document.getElementById('avatarImg').src = avatarData;
+        // 更新用户数据库中的头像
+        const userIndex = userDatabase.findIndex(u => u.phone === currentUser.phone);
+        if (userIndex >= 0) {
+          userDatabase[userIndex].avatar = avatarData;
+        }
+        alert('头像修改成功！');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // 编辑基本信息
+    function editBasicInfo() {
+      const newName = prompt('请输入新的用户名:', currentUser.name);
+      if (newName && newName.trim()) {
+        currentUser.name = newName.trim();
+        // 更新用户数据库
+        const userIndex = userDatabase.findIndex(u => u.phone === currentUser.phone);
+        if (userIndex >= 0) {
+          userDatabase[userIndex].name = newName.trim();
+        }
+        renderSettings();
+        renderHomePage();
+        alert('用户名修改成功！');
+      }
+
+      const gender = prompt('请输入性别（男/女）:', currentUser.gender || '');
+      if (gender && (gender === '男' || gender === '女')) {
+        currentUser.gender = gender;
+        const userIndex = userDatabase.findIndex(u => u.phone === currentUser.phone);
+        if (userIndex >= 0) {
+          userDatabase[userIndex].gender = gender;
+        }
+        renderSettings();
+        alert('性别修改成功！');
+      }
+    }
+
+    // 切换密码表单显示
+    function togglePasswordForm() {
+      const form = document.getElementById('passwordForm');
+      const btn = document.getElementById('passwordEditBtn');
+      if (form.style.display === 'none' || form.style.display === '') {
+        form.style.display = 'block';
+        btn.textContent = '取消';
+      } else {
+        form.style.display = 'none';
+        btn.textContent = '修改密码';
+      }
+    }
+
+    // 修改密码
+    function handlePasswordChange(event) {
+      event.preventDefault();
+
+      const currentPwd = document.getElementById('currentPassword').value;
+      const newPwd = document.getElementById('newPassword').value;
+      const confirmPwd = document.getElementById('confirmNewPassword').value;
+
+      // 验证当前密码
+      if (currentPwd !== currentUser.password) {
+        alert('当前密码错误！');
+        return;
+      }
+
+      // 验证新密码强度
+      if (!validatePasswordStrength(newPwd)) {
+        alert('新密码必须包含8-15位数字、大小写字母和特殊字符！');
+        return;
+      }
+
+      // 验证确认密码
+      if (newPwd !== confirmPwd) {
+        alert('两次输入的新密码不一致！');
+        return;
+      }
+
+      // 更新密码
+      currentUser.password = newPwd;
+      const userIndex = userDatabase.findIndex(u => u.phone === currentUser.phone);
+      if (userIndex >= 0) {
+        userDatabase[userIndex].password = newPwd;
+      }
+
+      alert('密码修改成功！请使用新密码重新登录。');
+      doLogout();
+    }
+
+    // 账号注销
+    function handleAccountCancellation() {
+      if (!confirm('警告：账号注销后，所有个人数据将被永久删除，无法恢复！\n\n确定要注销账号吗？')) {
+        return;
+      }
+
+      if (!confirm('这是最后一次确认：\n\n删除后无法恢复，请确认注销？')) {
+        return;
+      }
+
+      // 从数据库中删除用户
+      const userIndex = userDatabase.findIndex(u => u.phone === currentUser.phone);
+      if (userIndex >= 0) {
+        userDatabase.splice(userIndex, 1);
+      }
+
+      alert('账号已成功注销，所有数据已清除。');
+      doLogout();
+    }
+
+    // 监听新密码输入以显示强度
+    document.getElementById('newPassword')?.addEventListener('input', function() {
+      const pwd = this.value;
+      const fill = document.getElementById('settingsStrengthFill');
+      const text = document.getElementById('settingsStrengthText');
+
+      fill.className = 'strength-fill';
+
+      if (!pwd) {
+        text.textContent = '请输入新密码';
+        text.className = 'strength-text';
+        return;
+      }
+
+      if (validatePasswordStrength(pwd)) {
+        fill.classList.add('strong');
+        text.textContent = '密码强度：强';
+        text.className = 'strength-text strong';
+      } else if (pwd.length >= 8) {
+        fill.classList.add('medium');
+        text.textContent = '密码强度：中等';
+        text.className = 'strength-text medium';
+      } else {
+        fill.classList.add('weak');
+        text.textContent = '密码强度：弱';
+        text.className = 'strength-text weak';
+      }
+    });
+
+    // 显示首页
+    function showHomePage() {
+      document.querySelectorAll('.login-page, .manage-page, .detail-page, .teacher-detail-page').forEach(p => {
+        p.style.display = 'none';
+      });
+      document.getElementById('homePage').style.display = 'flex';
+      renderHomePage();
+    }
+  </script>
+</body>
+</html>
